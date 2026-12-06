@@ -243,11 +243,32 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 .ent p{
   margin:0;
   color:var(--on-dark);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:clip;
-  font-size:clamp(7px,2vw,13px);
+  white-space:normal;
+  overflow-wrap:normal;
+  word-break:keep-all;
+  hyphens:none;
+  line-height:1.35;
+  font-size:clamp(11px,3.1vw,13px);
 }
+.ent>div,.ent .span2>div{min-width:0}
+.pg-in{max-width:100%}
+.pg h1,.pg h2,.pg h3,.pg p,.pg span,.pg b{overflow-wrap:normal;word-break:keep-all;hyphens:none}
+.pg h2:not(.script){font-size:clamp(14px,4.4vw,32px)}
+.nav3 .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+@media(max-width:480px){
+  .ent .span2[style*="grid-template-columns"]{gap:4px!important}
+  .ent .span2[style*="grid-template-columns"] p{font-size:10px}
+  .ent{letter-spacing:.03em}
+  .ent p{font-size:clamp(10px,2.9vw,12px)}
+  .ent h4{letter-spacing:.18em}
+  .kick{letter-spacing:.2em}
+}
+
+/* Long pages: scroll inside the frame instead of shrinking/clipping text */
+.pg.scroll{justify-content:flex-start;align-items:stretch;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(88px + env(safe-area-inset-bottom))}
+.pg.scroll::before,.pg.scroll::after{display:none}
+.pg.scroll .pg-in{flex:0 0 auto;width:100%;max-width:none;min-height:100%;margin:0;padding:34px max(18px,calc((100% - 520px)/2));justify-content:center;transform:none!important;border:1px solid var(--line);box-shadow:0 0 0 1px var(--shade)}
+.pg.scroll .pg-in::before{content:"";position:absolute;inset:6px;pointer-events:none;border:1px solid var(--line-soft)}
 .span2{grid-column:1/-1}
 .tlx{display:grid;gap:1svh;width:100%}
 .tlx div{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:baseline;text-align:left;padding-bottom:.8svh;border-bottom:1px dotted color-mix(in srgb,var(--client-border) 60%,transparent)}
@@ -377,18 +398,18 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 
         <div id="envelope-stage" class="envelope-stage">
             <!-- Closed envelope: shown before the seal is clicked -->
-            <img class="envelope-art envelope-closed-art" src="images/dusty-blue-seal1.webp" alt="Complete watercolor envelope with wax seal">
+            <img class="envelope-art envelope-closed-art" src="dusty-blue-seal1.webp" alt="Complete watercolor envelope with wax seal">
 
             <!-- Open envelope is built from two aligned pieces of the supplied artwork.
                  Both use the same square canvas so their edges stay connected. -->
-            <img class="envelope-art envelope-open-top" src="images/dusty-blue-seal2.webp" alt="Upper flap of the opened envelope">
+            <img class="envelope-art envelope-open-top" src="dusty-blue-seal2.webp" alt="Upper flap of the opened envelope">
             <div class="rising-invitation">
                 <p class="text-[10px] tracking-[0.25em] uppercase mb-5">Wedding Invitation</p>
                 <h3 class="font-script text-5xl leading-tight">Tanding<br><span class="text-3xl">&amp;</span><br>Ingram</h3>
                 <p class="font-garamond text-base italic mt-5">January 6, 2027</p>
                 <span class="inline-block mt-6 px-5 py-2 text-[10px] font-cinzel tracking-wider rounded-full uppercase">You're Invited</span>
             </div>
-            <img class="envelope-art envelope-open-bottom" src="images/dusty-blue-seal3.webp" alt="Lower envelope with side folds and wax seal">
+            <img class="envelope-art envelope-open-bottom" src="dusty-blue-seal3.webp" alt="Lower envelope with side folds and wax seal">
             <button type="button" class="wax-click-target" aria-label="Open the wedding invitation" onclick="openEnvelope()"></button>
         </div>
         <p class="font-garamond italic text-sm mt-1">A little envelope, a lifetime of love.</p>
@@ -660,7 +681,7 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
     </div>
   </article>
 
-  <article class="pg" data-title="The Entourage" data-bg="TANDING-INGRAM PICTURES/parentsBG.webp">
+  <article class="pg scroll" data-title="The Entourage" data-bg="TANDING-INGRAM PICTURES/parentsBG.webp">
     <div class="pg-in">
 	<h3 class="script" style="font-size:clamp(38px,7svh,58px)">With their Parents</h3>
       <div class="ent">
@@ -673,7 +694,7 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
   </article>
   
   
-  <article class="pg" data-title="Sponsors" data-bg="TANDING-INGRAM PICTURES/principalBG.webp">
+  <article class="pg scroll" data-title="Sponsors" data-bg="TANDING-INGRAM PICTURES/principalBG.webp">
     <div class="pg-in">
       <h2 class="script" style="font-size:clamp(38px,7svh,58px)">With Our Gratitude</h2>
       <div class="ent">
@@ -708,7 +729,7 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
     </div>
   </article>
 
-  <article class="pg" data-title="Bridal Party" data-bg="TANDING-INGRAM PICTURES/entourageBG.webp">
+  <article class="pg scroll" data-title="Bridal Party" data-bg="TANDING-INGRAM PICTURES/entourageBG.webp">
     <div class="pg-in">
       <h2 class="script" style="font-size:clamp(38px,7svh,58px)">Secondary Sponsors</h2>
       <div class="ent">
@@ -910,7 +931,7 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
     const content = page.querySelector('.pg-in');
     content.style.transform = 'none';
     // RSVP remains at natural size so fields stay comfortable to tap and type in.
-    if (page.dataset.title === 'RSVP') {
+    if (page.dataset.title === 'RSVP' || page.classList.contains('scroll')) {
       content.style.transform = 'none';
       return;
     }
