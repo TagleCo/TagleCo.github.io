@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <link rel="icon" type="image/x-icon" href="icon/tagleandco.ico">
+	<!-- Facebook Open Graph SEO -->
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Jeff & Kayleigh Wedding Invitation" />
+	<meta property="og:description" content="invites you to join them in the celebration of their marriage" />
+	<meta property="og:image" content="TANDING-INGRAM PICTURES/banner.webp" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Jeff & Kayleigh Nicole Digital Wedding Invitation" />
+	<meta property="og:site_name" content="Tagle & Co" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Lato:wght@300;400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cinzel: ['"Cinzel"', 'serif'],
+                        garamond: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Pinyon Script"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+/* =============================================================
+   1. THEME — the ONLY place colors are defined.
+   Edit these 5 values to retheme the whole invitation.
+   ============================================================= */
+:root{
+  --client-background:#F4EBDD; /* paper, and light text on dark areas */
+  --client-surface:#E3DBD5;    /* headings and small labels on dark areas */
+  --client-button:#A36243;     /* buttons and highlights */
+  --client-border:#89A2B0;     /* lines, frames, ornaments */
+  --client-text:#2B5368;       /* dark base: page tint, text on paper */
+
+  /* Derived from the 5 colors above. Do not edit. */
+  --on-dark:var(--client-background);
+  --on-dark-soft:color-mix(in srgb,var(--client-background) 88%,transparent);
+  --btn-fill:linear-gradient(180deg,var(--client-text),color-mix(in srgb,var(--client-button) 80%,var(--client-text)));
+  --btn-fill-hover:linear-gradient(180deg,color-mix(in srgb,var(--client-button) 80%,var(--client-text)),var(--client-text));
+  --shade:color-mix(in srgb,var(--client-text) 45%,transparent);
+  --shade-strong:color-mix(in srgb,var(--client-text) 75%,transparent);
+  --line:color-mix(in srgb,var(--client-border) 58%,transparent);
+  --line-soft:color-mix(in srgb,var(--client-surface) 25%,transparent);
+  --text-shadow:0 1px 3px var(--shade-strong);
+  --error:color-mix(in srgb,var(--client-button) 75%,var(--client-text));
+  --mx:0;--my:0;
+}
+
+/* =============================================================
+   2. BASE
+   ============================================================= */
+*,*::before,*::after{box-sizing:border-box;border-color:var(--client-border)}
+html,body{width:100%;max-width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:var(--client-text);color:var(--client-text)}
+body{
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--client-text) 82%,var(--client-border)) 0%,var(--client-text) 70%) fixed;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body.envelope-locked{touch-action:none}
+body::before{content:"";position:fixed;inset:0;z-index:28;pointer-events:none;box-shadow:inset 0 0 140px 10px var(--shade)}
+body::after{content:"";position:fixed;inset:0;z-index:29;pointer-events:none;background:radial-gradient(520px circle at var(--lx,50%) var(--ly,22%),color-mix(in srgb,var(--client-surface) 13%,transparent),transparent 65%)}
+button{font:inherit;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:3px solid var(--client-surface);outline-offset:4px}
+.nav3 button:focus-visible,.frm button:focus-visible{outline-color:var(--client-button)}
+.expired-box{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:20px;text-align:center;color:var(--client-background)}
+#toast{background:var(--client-text);color:var(--client-background);font-size:13px;box-shadow:0 20px 40px -10px var(--shade-strong)}
+#toast i{color:var(--client-surface)}
+
+/* =============================================================
+   3. ENVELOPE INTRO
+   ============================================================= */
+#envelope-overlay{
+  align-items:center;gap:1.2svh;padding:max(24px,4svh) 20px;
+  perspective:1400px;perspective-origin:50% 40%;
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--client-text) 38%,transparent) 0%,color-mix(in srgb,var(--client-border) 18%,transparent) 48%,color-mix(in srgb,var(--client-text) 46%,transparent) 100%),
+    var(--bg) center/cover no-repeat,var(--client-text)}
+#envelope-overlay>*{position:relative;z-index:1}
+#envelope-overlay::before,#envelope-overlay::after{content:"";position:absolute;pointer-events:none;z-index:0}
+#envelope-overlay::before{inset:14px;border:1px solid var(--line)}
+#envelope-overlay::after{inset:20px;border:1px solid var(--line-soft)}
+#envelope-overlay .text-center{display:flex;flex-direction:column;align-items:center;gap:1.1svh;margin-bottom:.8svh}
+#envelope-overlay .text-center>*{margin:0!important;padding:0!important}
+#envelope-overlay p.font-cinzel{font:600 clamp(10px,1.6svh,12px)/1.8 Montserrat,sans-serif!important;letter-spacing:.34em!important;color:var(--client-surface)}
+#envelope-hint{font:italic 500 clamp(15px,2.3svh,19px)/1.4 "Cormorant Garamond",serif!important;letter-spacing:.05em!important;text-transform:none!important;color:var(--on-dark)!important;animation:breathe 2.4s ease-in-out infinite}
+#envelope-overlay>p.font-garamond{font:italic 500 clamp(14px,2.1svh,17px) "Cormorant Garamond",serif!important;color:var(--on-dark-soft)}
+.env-names {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: .14em;
+    width: 100%;
+    margin: 0;
+    white-space: nowrap;
+    font: 400 clamp(22px, 8vw, 70px)/1.05 "Pinyon Script", cursive;
+    color: var(--on-dark);
+    text-shadow: 0 2px 6px var(--shade-strong);
+}
+
+.env-names span {
+    font: italic 500 .74em "Cormorant Garamond", serif;
+    color: var(--client-surface);
+}
+.env-rule{display:flex;align-items:center;gap:12px;color:var(--client-surface);font-size:10px}
+.env-rule i{display:block;width:clamp(36px,10vw,64px);height:1px;background:linear-gradient(90deg,transparent,var(--client-border))}
+.env-rule i:last-child{transform:scaleX(-1)}
+
+.envelope-stage{position:relative;display:block;aspect-ratio:1/1;height:auto;margin:0 auto;isolation:isolate;overflow:visible}
+.envelope-stage:not(.is-opening){animation:envFloat 4.5s ease-in-out infinite}
+#envelope-overlay .envelope-stage{width:min(96vw,560px,60svh);max-width:calc(100vw - 32px);align-self:center;container-type:inline-size;transition:rotate .25s ease-out}
+#envelope-overlay .envelope-stage::before{content:"";position:absolute;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--client-surface) 28%,transparent),transparent 70%)}
+.envelope-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none;pointer-events:none;transition:opacity 850ms ease,transform 950ms cubic-bezier(.2,.75,.25,1)}
+.envelope-closed-art{opacity:1;z-index:4}
+.envelope-open-top{opacity:0;z-index:1;transform:none!important;transition:opacity 850ms ease}
+.envelope-closed-art,.envelope-open-top{filter:drop-shadow(0 20px 18px var(--shade-strong))}
+.envelope-open-bottom{opacity:0;z-index:5;clip-path:inset(37.5% 0 0 0)}
+.envelope-stage.is-opening .envelope-closed-art{opacity:0}
+.envelope-stage.is-opening .envelope-open-top,.envelope-stage.is-opening .envelope-open-bottom{opacity:1}
+
+.rising-invitation{
+  position:absolute;z-index:2;left:50%;top:15%;width:64%;padding:4.2cqw 3cqw;
+  border:1px solid var(--client-border);border-radius:1cqw;text-align:center;
+  background:linear-gradient(145deg,var(--client-background),color-mix(in srgb,var(--client-background) 85%,var(--client-surface)));
+  opacity:0;transform:translate(-50%,0) scale(.85);pointer-events:none;
+  transition:transform 1.2s cubic-bezier(.16,.82,.22,1),opacity .4s ease}
+.rising-invitation::before{content:"";position:absolute;inset:1.4cqw;border:1px solid color-mix(in srgb,var(--client-border) 55%,transparent);pointer-events:none}
+.envelope-stage.is-opening .rising-invitation{opacity:1;transform:translate(-50%,-50%) scale(1);box-shadow:0 12px 28px var(--shade)}
+.rising-invitation p.font-cinzel{font-size:max(9.5px,2.3cqw)!important;margin:0 0 2.4cqw!important;letter-spacing:.28em!important;color:var(--client-text)}
+.rising-invitation h3.font-script{font-family:"Pinyon Script",cursive!important;font-size:8.4cqw!important;line-height:1.02!important;margin:0;color:var(--client-text)}
+.rising-invitation h3 span{font-size:5.6cqw!important;color:var(--client-button)}
+.rising-invitation p.font-garamond{font-size:max(13px,3.8cqw)!important;font-weight:600;margin:2.4cqw 0 0!important;color:var(--client-text)}
+.rising-invitation span.inline-block{font-size:max(9px,2.2cqw)!important;font-weight:600;letter-spacing:.26em!important;padding:1.2cqw 3.6cqw!important;margin-top:2.6cqw!important;border:1px solid var(--client-border);border-radius:2px!important;background:var(--client-text);color:var(--client-background)}
+.wax-click-target{position:absolute;z-index:6;left:50%;top:61%;width:70px;height:70px;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer}
+.wax-click-target::before,.wax-click-target::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid color-mix(in srgb,var(--client-surface) 90%,transparent);animation:waxPulse 2s ease-out infinite}
+.wax-click-target::after{animation-delay:1s}
+.envelope-stage.is-opening .wax-click-target{opacity:0;pointer-events:none}
+
+/* =============================================================
+   4. INVITATION PAGES (shared)
+   ============================================================= */
+.pg{
+  position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+  padding:max(26px,4.2svh) 22px calc(84px + env(safe-area-inset-bottom));
+  color:var(--on-dark);text-align:center;font:400 clamp(12px,1.8svh,15px) Lato,sans-serif;
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--client-text) 62%,transparent) 0%,color-mix(in srgb,var(--client-text) 50%,transparent) 48%,color-mix(in srgb,var(--client-text) 78%,transparent) 100%),
+    var(--bg) center/cover no-repeat,var(--client-text)}
+.pg.on{display:flex;animation:pgIn .7s ease both}
+.pg::before,.pg::after{content:"";position:absolute;pointer-events:none;transition:translate .3s ease-out}
+.pg::before{inset:14px;border:1px solid var(--line);box-shadow:0 0 0 1px var(--shade);translate:calc(var(--mx)*-7px) calc(var(--my)*-7px)}
+.pg::after{inset:20px;border:1px solid var(--line-soft);translate:calc(var(--mx)*5px) calc(var(--my)*5px)}
+.pg-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.7svh;width:min(100%,540px);transform-origin:center;text-shadow:var(--text-shadow)}
+@media(min-width:900px){.pg-in{width:min(100%,600px)}.pg::before{inset:22px}.pg::after{inset:30px}}
+@media(prefers-reduced-motion:no-preference){
+  .pg.on .pg-in>*{animation:rise3d .95s cubic-bezier(.2,.75,.25,1) backwards}
+  .pg.on .pg-in>*:nth-child(2){animation-delay:.08s}.pg.on .pg-in>*:nth-child(3){animation-delay:.16s}.pg.on .pg-in>*:nth-child(4){animation-delay:.24s}
+  .pg.on .pg-in>*:nth-child(5){animation-delay:.32s}.pg.on .pg-in>*:nth-child(6){animation-delay:.4s}.pg.on .pg-in>*:nth-child(n+7){animation-delay:.48s}}
+
+/* typography */
+.pg h1,.pg h2,.pg h3{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600}
+.pg h2{font-size:clamp(26px,5.2svh,42px);color:var(--client-surface)}
+.pg h3{font-size:clamp(16px,2.7svh,22px);letter-spacing:.04em;color:var(--on-dark)}
+.pg p{margin:0;line-height:1.55}
+.script{font-family:"Pinyon Script",cursive!important;font-weight:400!important;line-height:1.05}
+.names {
+    font-size: clamp(26px, 8vw, 82px);
+    color: var(--on-dark);
+    line-height: 1.1;
+    max-width: 100%;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+.amp{font-size:clamp(24px,4.6svh,38px);margin:-.4svh 0;color:var(--client-surface)}
+.kick{font:600 clamp(10px,1.5svh,12px)/1.8 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--client-surface)}
+.serif-i{font:italic 500 clamp(16px,2.6svh,21px)/1.4 "Cormorant Garamond",serif;color:var(--on-dark-soft)}
+.hint{margin-top:.6svh;font:italic 500 clamp(13px,1.9svh,15px) "Cormorant Garamond",serif;color:var(--on-dark-soft)}
+
+/* ornaments */
+.rule{width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--client-border),transparent)}
+.orn{display:flex;align-items:center;gap:12px;color:var(--client-surface);font-size:12px}
+.orn i{display:block;width:clamp(40px,12vw,72px);height:1px;background:linear-gradient(90deg,transparent,var(--client-border))}
+.orn i:last-child{transform:scaleX(-1)}
+.mono{display:grid;place-items:center;width:clamp(48px,8svh,66px);aspect-ratio:1;border:1px solid var(--client-border);border-radius:50%;color:var(--client-surface);font-size:clamp(20px,3.6svh,30px);box-shadow:0 0 0 4px color-mix(in srgb,var(--client-border) 12%,transparent)}
+
+/* date + countdown */
+.dateline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;width:100%;padding:1.4svh 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dateline span{font:600 clamp(10px,1.6svh,12px) Montserrat,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--client-surface)}
+.dateline b{font:600 clamp(40px,8svh,68px)/1 "Cormorant Garamond",serif;color:var(--on-dark)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.cd div{padding:1.8svh 2px;border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--client-text) 40%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--client-surface) 28%,transparent),0 1px 0 var(--client-border),0 2px 0 var(--client-text),0 16px 22px -10px var(--shade-strong)}
+.cd b{display:block;font:600 clamp(28px,6svh,46px)/1 "Cormorant Garamond",serif;color:var(--on-dark)}
+.cd span{font:600 clamp(9px,1.35svh,10.5px) Montserrat,sans-serif;letter-spacing:.24em;color:var(--client-surface)}
+.tick{animation:tick .45s ease}
+
+/* text cards: no panel, text sits directly on the photo */
+.card{position:relative;width:100%}
+.pg .card :is(p,span,small,label,.kick,.serif-i,.hint){color:var(--on-dark)}
+.pg .card :is(h1,h2,h3,b){color:var(--client-surface)}
+
+/* venue, attire, entourage, timeline */
+.venue{display:flex;flex-direction:column;align-items:center;gap:1.1svh}
+.venue h3{font-size:clamp(19px,3.5svh,29px);line-height:1.22;letter-spacing:.05em}
+.venue p:not(.kick),.attire p:not(.kick){font-size:clamp(13px,2svh,16px);letter-spacing:.05em;color:var(--on-dark-soft)}
+.attire{display:grid;grid-template-columns:1fr 1px 1fr;gap:16px;width:100%;align-items:start}
+.attire .vl{align-self:stretch;background:linear-gradient(transparent,var(--client-border),transparent)}
+.attire h3{margin:.6svh 0 1svh;font-size:clamp(19px,3.4svh,28px);line-height:1.2}
+.ent{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.3svh 14px;
+  width:100%;
+  min-width:0;
+  font:400 clamp(10px,1.65svh,13px)/1.45 Lato,sans-serif;
+  letter-spacing:.08em;
+}
+
+.ent h4{
+  margin:0 0 .4svh;
+  font:600 clamp(9px,1.35svh,11px) Montserrat,sans-serif;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--client-surface);
+}
+
+.ent p{
+  margin:0;
+  color:var(--on-dark);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:clip;
+  font-size:clamp(7px,2vw,13px);
+}
+.span2{grid-column:1/-1}
+.tlx{display:grid;gap:1svh;width:100%}
+.tlx div{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:baseline;text-align:left;padding-bottom:.8svh;border-bottom:1px dotted color-mix(in srgb,var(--client-border) 60%,transparent)}
+.tlx b{grid-row:span 2;font:600 clamp(11px,1.7svh,13px) Montserrat,sans-serif;letter-spacing:.14em;color:var(--client-surface)}
+.tlx span{font:600 clamp(15px,2.3svh,18px) "Cormorant Garamond",serif;color:var(--on-dark)}
+.tlx i{font:italic 500 clamp(12px,1.8svh,14px) "Cormorant Garamond",serif;color:var(--on-dark-soft)}
+
+/* swatches */
+.sw{display:flex;gap:12px;justify-content:center;align-items:flex-start;flex-wrap:wrap;width:100%}
+.sw>div{display:flex;flex-direction:column;align-items:center;min-width:clamp(52px,16vw,74px);text-align:center}
+.sw i{display:block;margin:0 auto;width:clamp(30px,5.4svh,44px);height:clamp(30px,5.4svh,44px);border:1px solid var(--client-surface);border-radius:50%;transition:transform .3s;box-shadow:inset 0 2px 3px color-mix(in srgb,var(--client-background) 45%,transparent),inset 0 -3px 4px var(--shade),0 3px 0 var(--shade),0 8px 10px -4px var(--shade-strong)}
+.sw span{display:block;margin-top:5px;font:600 9px Montserrat,sans-serif;letter-spacing:.14em;white-space:nowrap;color:var(--client-surface)}
+
+/* gift QR, gallery, video */
+.qr{width:clamp(92px,15svh,130px);aspect-ratio:1;padding:7px;border:1px solid var(--client-border);background:var(--client-background);color:var(--client-text)}
+.qr svg{width:100%;height:100%;fill:currentColor}
+.qr rect[fill=none]{stroke:currentColor}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%}
+.gal img{grid-column:span 2;width:100%;height:clamp(90px,21svh,190px);object-fit:cover;padding:3px;cursor:zoom-in}
+.gal img:nth-child(n+4){grid-column:span 3}
+.gal img,.vid{border:1px solid var(--client-border);border-radius:3px;background:var(--client-background);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 1px 0 var(--client-surface),0 2px 0 var(--client-border),0 3px 0 var(--client-text),0 14px 20px -8px var(--shade-strong)}
+.vid{width:min(100%,calc(44svh*1.78));aspect-ratio:16/9;padding:4px}
+.vid iframe{width:100%;height:100%;border:0;background:var(--client-surface)}
+
+/* =============================================================
+   5. RSVP PAGE
+   ============================================================= */
+.pg[data-title="RSVP"]{justify-content:flex-start;align-items:stretch;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(88px + env(safe-area-inset-bottom))}
+.pg[data-title="RSVP"]::before,.pg[data-title="RSVP"]::after{display:none}
+.pg[data-title="RSVP"] .pg-in{flex:0 0 auto;width:100%;max-width:none;min-width:0;min-height:100%;margin:0;padding:38px max(22px,calc((100% - 520px)/2));gap:14px;justify-content:center;transform:none!important;border:1px solid var(--line);box-shadow:0 0 0 1px var(--shade)}
+.pg[data-title="RSVP"] .pg-in::before{content:"";position:absolute;inset:6px;pointer-events:none;border:1px solid var(--line-soft)}
+@media(min-width:900px){.pg[data-title="RSVP"]{padding:22px 22px calc(92px + env(safe-area-inset-bottom))}.pg[data-title="RSVP"] .pg-in::before{inset:8px}}
+.pg[data-title="RSVP"] h2.script{font-size:clamp(46px,9vw,66px)!important;line-height:1}
+.pg[data-title="RSVP"] .kick{font-size:11px;letter-spacing:.26em;line-height:1.7}
+.pg[data-title="RSVP"] .kick+.kick{margin-top:-8px}
+
+.pg .frm{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:100%;min-width:0;margin:8px auto 0;padding:clamp(18px,4.5vw,28px);text-align:left;color:var(--client-text);text-shadow:none;border:1px solid var(--client-border);border-radius:6px;background:var(--client-background);box-shadow:0 20px 44px -16px var(--shade-strong),inset 0 0 0 4px var(--client-background),inset 0 0 0 5px color-mix(in srgb,var(--client-border) 38%,transparent)}
+.pg .frm *{text-shadow:none}
+.pg .frm>*{grid-column:1/-1}
+.pg .frm>.opt{grid-column:auto}
+@media(max-width:480px){.pg .frm>.opt{grid-column:1/-1}}
+.pg .frm label:not(.opt){display:flex;flex-direction:column;gap:6px;font:600 11px/1.4 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--client-text)}
+.pg .frm input:not([type=radio]),.pg .frm textarea{display:block;width:100%;min-width:0;min-height:44px;margin:0;padding:10px 12px;border:1px solid var(--client-border);border-radius:6px;outline:0;background:var(--client-background);color:var(--client-text);-webkit-text-fill-color:var(--client-text);caret-color:var(--client-text);font:500 16px/1.45 "Cormorant Garamond",serif;letter-spacing:.01em;text-align:left;opacity:1;box-shadow:inset 0 1px 2px color-mix(in srgb,var(--client-text) 10%,transparent)}
+.pg .frm textarea{height:90px;min-height:90px;resize:vertical}
+.pg .frm input::placeholder,.pg .frm textarea::placeholder{color:color-mix(in srgb,var(--client-text) 85%,var(--client-background));-webkit-text-fill-color:color-mix(in srgb,var(--client-text) 85%,var(--client-background));opacity:1}
+.pg .frm input:not([type=radio]):focus,.pg .frm textarea:focus{border-color:var(--client-text);box-shadow:0 0 0 3px color-mix(in srgb,var(--client-button) 22%,transparent)}
+.pg .frm .opt{display:flex;align-items:center;gap:10px;min-height:42px;padding:9px 12px;border:1px solid color-mix(in srgb,var(--client-border) 78%,var(--client-background));border-radius:6px;background:var(--client-background);color:var(--client-text);font:600 16px/1.35 "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:inset 0 1px 2px color-mix(in srgb,var(--client-text) 14%,transparent);transition:background .2s,border-color .2s,box-shadow .2s}
+.pg .frm .opt:hover{border-color:var(--client-text)}
+.pg .frm .opt:has(input:checked){border-color:var(--client-text);background:color-mix(in srgb,var(--client-border) 18%,var(--client-background));box-shadow:inset 0 0 0 1px var(--client-text)}
+.pg .frm input[type=radio]{flex:0 0 auto;width:17px;height:17px;margin:0;accent-color:var(--client-text)}
+#rsvpFeedback{font:600 13px/1.4 Montserrat,sans-serif;text-align:center;color:var(--error)}
+.pg .frm button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:1.5svh;border:1px solid var(--client-border);border-radius:6px;background:var(--btn-fill);color:var(--on-dark);font:600 12px/1.2 Montserrat,sans-serif;letter-spacing:.3em;cursor:pointer;box-shadow:0 3px 0 var(--client-text),0 14px 20px -10px var(--shade-strong);transition:transform .15s,box-shadow .15s}
+.pg .frm button:hover:not(:disabled){background:var(--btn-fill-hover);transform:translateY(-2px);box-shadow:0 5px 0 var(--client-text),0 18px 22px -10px var(--shade-strong)}
+.pg .frm button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--client-text)}
+.pg .frm button:disabled{opacity:.6;cursor:wait}
+.pg .frm button i{font-size:1em;line-height:1}
+.pg .frm .rsvp-done{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 6px;text-align:center}
+.pg .frm .rsvp-done i{font-size:38px;color:var(--client-text)}
+.pg .frm .rsvp-done h2{margin:0;font-size:clamp(44px,10vw,60px);line-height:1.1;color:var(--client-text)}
+.pg .frm .rsvp-done p{max-width:320px;margin:0;font:italic 600 20px/1.5 "Cormorant Garamond",serif;color:var(--client-text)}
+
+/* =============================================================
+   6. NAVIGATION, PROGRESS, LIGHTBOX, PETALS
+   ============================================================= */
+.nav3{position:fixed;z-index:45;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--client-border);border-radius:999px;background:linear-gradient(180deg,var(--client-background),var(--client-surface));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 var(--client-background),0 3px 0 var(--client-border),0 5px 0 var(--client-text),0 18px 30px -8px var(--shade-strong)}
+.nav3 button{display:inline-grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:0;border:1px solid var(--client-border);border-radius:50%;background:linear-gradient(180deg,var(--client-background),var(--client-surface));color:var(--client-text);font-size:20px;line-height:1;cursor:pointer;transition:transform .12s,box-shadow .12s;box-shadow:0 2px 0 var(--client-text),0 5px 8px var(--shade)}
+.nav3 button i{font-size:13px}
+.nav3 button:disabled{opacity:.4}
+.nav3 button:active:not(:disabled){transform:translateY(2px);box-shadow:0 0 0 var(--client-text)}
+.nav3 .mus{background:var(--btn-fill);color:var(--on-dark)}
+.nav3 .mus i{font-size:12px}
+.nav3 .lb{min-width:110px;text-align:center;font:600 10px/1.6 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--client-text)}
+@media(max-width:380px){.nav3{gap:7px;padding:6px 8px}.nav3 button{flex-basis:34px;width:34px;height:34px}.nav3 .lb{min-width:84px;font-size:9px}}
+@media(hover:hover){.nav3 button:hover:not(:disabled),.lbx button:hover{transform:translateY(-1px)}}
+.prog3{position:fixed;z-index:44;top:0;left:0;right:0;height:3px;background:color-mix(in srgb,var(--client-surface) 20%,transparent)}
+.prog3 span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--client-border),var(--client-button),var(--client-surface));box-shadow:0 0 10px color-mix(in srgb,var(--client-surface) 55%,transparent);transition:width .4s}
+.lbx{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:color-mix(in srgb,var(--client-text) 96%,transparent)}
+.lbx.open{display:flex}
+.lbx img{max-width:92vw;max-height:84svh;padding:6px;border:1px solid var(--client-border);background:var(--client-background);box-shadow:0 2px 0 var(--client-border),0 4px 0 var(--client-text),0 30px 60px var(--shade-strong)}
+.lbx button{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--client-border);border-radius:50%;background:color-mix(in srgb,var(--client-text) 60%,transparent);color:var(--on-dark);font-size:24px;line-height:1;cursor:pointer}
+.lbx button i{font-size:17px}
+#petals{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none;opacity:.55}
+.petal{position:absolute;top:-30px;width:12px;height:16px;border-radius:150% 0 150% 0;opacity:.85;background:linear-gradient(135deg,var(--client-surface),var(--client-border));box-shadow:inset -2px -2px 3px var(--shade);animation:fall linear infinite}
+
+/* =============================================================
+   7. BUTTON (map links)
+   ============================================================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;margin-top:.6svh;padding:1.2svh 22px;border:1px solid var(--client-border);border-radius:2px;background:transparent;color:var(--on-dark);font:600 12px/1.2 Montserrat,sans-serif;letter-spacing:.14em;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--client-text),0 12px 18px -8px var(--shade);transition:transform .15s,box-shadow .15s,background .25s,color .25s}
+.btn:hover{background:var(--client-surface);border-color:var(--client-surface);color:var(--client-text);transform:translateY(-2px);box-shadow:0 5px 0 var(--client-text),0 16px 20px -8px var(--shade)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--client-text)}
+
+/* =============================================================
+   8. ANIMATIONS + REDUCED MOTION
+   ============================================================= */
+@keyframes pgIn{from{opacity:0}to{opacity:1}}
+@keyframes rise3d{from{opacity:0;transform:perspective(1000px) translate3d(0,26px,-80px) rotateX(16deg)}to{opacity:1;transform:perspective(1000px) translate3d(0,0,0) rotateX(0)}}
+@keyframes tick{40%{transform:scale(1.14);color:var(--client-surface)}}
+@keyframes breathe{50%{opacity:.45}}
+@keyframes envFloat{50%{transform:translateY(-9px) rotate(-.6deg)}}
+@keyframes waxPulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes fall{0%{transform:translate3d(0,-6vh,0) rotate3d(.4,1,.3,0deg)}100%{transform:translate3d(var(--dx,40px),112vh,0) rotate3d(.4,1,.3,720deg)}}
+@media(max-width:520px){.rising-invitation{transform:translate(-50%,0) scale(.82)}}
+@media(prefers-reduced-motion:reduce){
+  .envelope-art,.rising-invitation{transition-duration:.01ms}
+  .pg.on{animation:none}
+  .pg::before,.pg::after,.cd div,.gal img,.vid{transition:none}
+  .petal,.envelope-stage,.wax-click-target::before,.wax-click-target::after{animation:none!important}
+}
+</style>
+</head>
+<body class="font-sans antialiased envelope-locked">
+
+    <!-- AUDIO PLAYER -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="music/BeanieWaltz.webm#t=0" type="audio/mpeg">
+    </audio>
+
+    <!-- ENVELOPE OVERLAY -->
+    <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 transition-opacity duration-1000">
+        <div class="text-center mb-2 space-y-1">
+            <p class="font-cinzel text-xs tracking-[0.3em] uppercase">Invites you to join them in the celebration of their marriage</p>
+            <div class="env-rule" aria-hidden="true"><i></i>✦<i></i></div>
+            <h2 class="env-names">Jeff <span>&amp;</span> Kayleigh Nicole</h2>
+            <p class="font-cinzel text-xs tracking-[0.3em] uppercase">Tanding – Ingram Nuptials</p>
+            <p id="envelope-hint" class="text-[11px] tracking-widest uppercase pt-2 font-cinzel">Tap the wax seal to open</p>
+        </div>
+
+        <div id="envelope-stage" class="envelope-stage">
+            <!-- Closed envelope: shown before the seal is clicked -->
+            <img class="envelope-art envelope-closed-art" src="dusty-blue-seal1.webp" alt="Complete watercolor envelope with wax seal">
+
+            <!-- Open envelope is built from two aligned pieces of the supplied artwork.
+                 Both use the same square canvas so their edges stay connected. -->
+            <img class="envelope-art envelope-open-top" src="dusty-blue-seal2.webp" alt="Upper flap of the opened envelope">
+            <div class="rising-invitation">
+                <p class="text-[10px] tracking-[0.25em] uppercase mb-5">Wedding Invitation</p>
+                <h3 class="font-script text-5xl leading-tight">Tanding<br><span class="text-3xl">&amp;</span><br>Ingram</h3>
+                <p class="font-garamond text-base italic mt-5">January 6, 2027</p>
+                <span class="inline-block mt-6 px-5 py-2 text-[10px] font-cinzel tracking-wider rounded-full uppercase">You're Invited</span>
+            </div>
+            <img class="envelope-art envelope-open-bottom" src="dusty-blue-seal3.webp" alt="Lower envelope with side folds and wax seal">
+            <button type="button" class="wax-click-target" aria-label="Open the wedding invitation" onclick="openEnvelope()"></button>
+        </div>
+        <p class="font-garamond italic text-sm mt-1">A little envelope, a lifetime of love.</p>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 px-6 py-3 rounded-xl transition-all duration-500 opacity-0 pointer-events-none text-xs font-cinzel flex items-center space-x-2">
+        <i class="fas fa-check-circle"></i>
+        <span>Thank you! Your RSVP has been received.</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        function openEnvelope() {
+            const stage = document.getElementById('envelope-stage');
+            const overlay = document.getElementById('envelope-overlay');
+            const hint = document.getElementById('envelope-hint');
+            const music = document.getElementById('bg-music');
+
+            if (!stage || stage.classList.contains('is-opening')) return;
+
+            stage.classList.add('is-opening');
+            if (hint) hint.textContent = 'Opening your invitation...';
+
+            if (music) {
+                music.volume = 0.6;
+                music.play().then(() => {
+                    updatePlayerUI(true);
+                }).catch((err) => {
+                    console.log('Autoplay fallback:', err);
+                });
+            }
+
+            // Let the invitation rise into view before revealing the full page.
+            setTimeout(() => {
+                if (overlay) {
+                    overlay.classList.add('opacity-0', 'pointer-events-none');
+                }
+                document.body.classList.remove('envelope-locked');
+            }, 2400);
+
+            setTimeout(() => {
+                if (overlay) overlay.style.display = 'none';
+            }, 3450);
+        }
+
+        function togglePlayMusic() {
+            const music = document.getElementById('bg-music');
+            if (!music) return;
+
+            if (music.paused) {
+                music.play().then(() => {
+                    updatePlayerUI(true);
+                });
+            } else {
+                music.pause();
+                updatePlayerUI(false);
+            }
+        }
+
+        function updatePlayerUI(isPlaying) {
+            const icon = document.getElementById('player-play-icon');
+            if (icon) {
+                icon.className = isPlaying ? 'fas fa-pause text-lg' : 'fas fa-play text-lg ml-0.5';
+            }
+        }
+
+        const targetDate = new Date(2027, 0, 6, 10, 0, 0).getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => { const e = document.getElementById(id); if (e) e.innerText = '00'; });
+                return;
+            }
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                const d = document.getElementById('cd-days');
+                const h = document.getElementById('cd-hours');
+                const m = document.getElementById('cd-mins');
+                const s = document.getElementById('cd-secs');
+
+                if (d) d.innerText = days.toString();
+                if (h) h.innerText = hours.toString().padStart(2, '0');
+                if (m) m.innerText = mins.toString().padStart(2, '0');
+                if (s) s.innerText = secs.toString().padStart(2, '0');
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+		
+        /* ============ RSVP SETTINGS — EDIT HERE ONLY ============
+   formResponseUrl: dapat nagtatapos sa /formResponse (HINDI /viewform)
+   fields: entry IDs galing sa prefilled link ng Google Form
+   Kung magpalit ng form, palitan lang ang formResponseUrl at ang entry IDs.
+   Ang radio values (Yes / Sorry) sa HTML ay dapat EXACT sa options ng Google Form. */
+        const RSVP_CONFIG = {
+            formResponseUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc88_zcPd6i-et0e706smUXDOMaqluaL-ZM9mo_QW_auU5fUA/formResponse",
+            maxGuests: 3,
+            fields: {
+                name:      "entry.540396440",
+                phone:     "entry.1208356973",
+                email:     "entry.1197739592",
+                attending: "entry.69724652",
+                guests:    "entry.927716487",
+                message:   "entry.1896261415"
+            }
+        };
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('[data-field]').forEach(el => { el.name = RSVP_CONFIG.fields[el.dataset.field]; });
+            const g = document.querySelector('[data-field="guests"]');
+            if (g) g.max = RSVP_CONFIG.maxGuests;
+        });
+        let rsvpBusy = false;
+
+        async function submitRSVP(event) {
+            event.preventDefault();
+            if (rsvpBusy) return;
+            const form = event.target;
+            const btn = form.querySelector('button[type="submit"]');
+            const fb = document.getElementById('rsvpFeedback');
+            const guests = Number(form.elements[RSVP_CONFIG.fields.guests].value);
+            if (!Number.isInteger(guests) || guests < 1 || guests > RSVP_CONFIG.maxGuests) {
+                fb.textContent = `Please enter a guest count from 1 to ${RSVP_CONFIG.maxGuests}.`;
+                fb.style.display = 'block';
+                return;
+            }
+            rsvpBusy = true;
+            btn.disabled = true;
+            btn.textContent = 'SENDING…';
+            fb.style.display = 'none';
+            try {
+                const body = new URLSearchParams();
+                new FormData(form).forEach((value, key) => body.append(key, String(value)));
+                await fetch(RSVP_CONFIG.formResponseUrl, { method: 'POST', mode: 'no-cors', body });
+                form.innerHTML = '<div class="rsvp-done"><i class="fa-regular fa-circle-check" aria-hidden="true"></i><h2 class="script">Sent!</h2><p>Thank you for responding. We look forward to celebrating with you!</p></div>';
+                const toast = document.getElementById('toast');
+                if (toast) {
+                    toast.classList.remove('opacity-0', 'pointer-events-none');
+                    toast.classList.add('opacity-100');
+                    setTimeout(() => {
+                        toast.classList.remove('opacity-100');
+                        toast.classList.add('opacity-0', 'pointer-events-none');
+                    }, 4000);
+                }
+            } catch (err) {
+                rsvpBusy = false;
+                btn.disabled = false;
+                btn.textContent = 'SEND MY RSVP';
+                fb.textContent = "Unable to send right now. Please check your connection and try again. or contact this 09772608981 | 09958554635 for RSVP CONFIRMATION";
+                fb.style.display = 'block';
+            }
+        }
+    </script>
+
+    <div id="petals" aria-hidden="true"></div>
+    <script>
+    (function(){
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* falling petals */
+      const box = document.getElementById('petals');
+      const n = window.innerWidth < 520 ? 12 : 20;
+      if (box && !reduce) for (let i=0;i<n;i++){
+        const p=document.createElement('span'); p.className='petal';
+        p.style.left=(Math.random()*100)+'vw';
+        p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+        p.style.animationDuration=(9+Math.random()*10)+'s';
+        p.style.animationDelay=(-Math.random()*18)+'s';
+        const sz=.7+Math.random()*.8; p.style.width=(12*sz)+'px'; p.style.height=(16*sz)+'px';
+        box.appendChild(p);
+      }
+      /* tick on the seconds tile */
+      const sec=document.getElementById('cd-secs');
+      if(sec && !reduce) new MutationObserver(()=>{ sec.classList.remove('tick'); void sec.offsetWidth; sec.classList.add('tick'); }).observe(sec,{childList:true,characterData:true,subtree:true});
+    })();
+    </script>
+
+<!-- =====================================================
+     WEDDING CONTENT — EDIT NAMES, DETAILS AND TEXT HERE
+     CSS controls appearance. JavaScript below only handles interactions.
+====================================================== -->
+<!-- =========================================================
+     BACKGROUND PHOTOS — IKAW ANG MAGLALAGAY NG PICTURE
+     Ilagay ang mga larawan sa folder na "images" katabi ng HTML file.
+     Palitan lang ang filename sa data-bg ng bawat page kung iba ang pangalan.
+     Recommended: JPG/WEBP, portrait or landscape; CSS uses cover crop.
+     Page backgrounds are listed on each <article class="pg"> below.
+     Envelope background: images/envelope-background.jpg
+========================================================= -->
+<main id="invitation-pages">
+  
+
+  <article class="pg" data-title="The Invitation" data-bg="TANDING-INGRAM PICTURES/countdownBG.webp">
+    <div class="pg-in">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:1.4svh;padding:2.6svh 20px">
+        <div class="mono"><span class="script">J&amp;K</span></div>
+		<p class="kick">Together with their families</p>
+        <p class="serif-i">request the honor of your presence at the celebration of their holy matrimony</p>
+        <h1 class="script names">Jeff</h1><div class="script amp">&amp;</div><h1 class="script names">Kayleigh Nicole</h1>
+        <p class="kick">Mr. Jeff Velasco Tanding &<br> Ms. Kayleigh Nicole Flores Ingram</p>
+        <div class="dateline"><span>Wednesday</span><b>6</b><span>January 2027</span></div>
+        <p class="kick">10:00 in the morning</p>
+      </div>
+      <div class="cd"><div><b id="cd-days">0</b><span>DAYS</span></div><div><b id="cd-hours">00</b><span>HOURS</span></div><div><b id="cd-mins">00</b><span>MINUTES</span></div><div><b id="cd-secs">00</b><span>SECONDS</span></div></div>
+      <p class="hint">Tap › to continue</p>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Ceremony &amp; Reception" data-bg="TANDING-INGRAM PICTURES/receptionBG.webp">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(36px,7svh,58px)">Ceremony &amp; Reception</h2><div class="orn" aria-hidden="true"><i></i>✦<i></i></div>
+      <div class="venue"><p class="kick">The Ceremony · 10:00 AM</p><h3>St. Joseph the Worker Parish Church </h3><p>Pacdal circle, Baguio city, Benguet</p><a class="btn lt" target="_blank" rel="noopener" href="https://maps.app.goo.gl/2JrhVcBKzEQMHQhV9">VIEW ON MAP</a></div>
+      <div class="venue"><p class="kick">The Reception · Banquet Follows</p><h3>Newtown Plaza Hotel (eagle hall)</h3><p>Leonard Wood Road, Baguio city, Benguet</p><a class="btn lt" target="_blank" rel="noopener" href="https://maps.app.goo.gl/xv3335bWnEvXXTvaA">VIEW ON MAP</a></div>
+ 
+	  <!--div class="rule"></div><p class="kick">Wedding Day Timeline</p>
+      <div class="tlx"><div><b>10:00 AM</b><span>Sacred Nuptial Mass</span><i>Exchange of Vows at St. Joseph the Worker Parish Church</i></div><div><b>After Ceremony</b><span>Grand Banquet Feast</span><i>Welcome Dinner at Newtown Plaza Hotel</i></div><div><b>1:30 PM</b><span>Toast &amp; Celebration Program</span><i>Speeches, Cake Cutting &amp; Festivities</i></div>
+	  </div-->
+	  
+	  
+	  <div class="rule"></div>
+	  <h2>#JEFFinitelyinLOVEwithKayleigh</h2>
+	  <p>Please include these hashtags in your social media post.</p>
+	   
+    </div>
+  </article>
+
+  <article class="pg" data-title="Reception Details" data-bg="TANDING-INGRAM PICTURES/receptionDetailBG.webp">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7.4svh,60px)">Reception Details</h2><div class="orn" aria-hidden="true"><i></i>✦<i></i></div>
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;gap:1.2svh">
+        <p class="kick">Banquet &amp; Celebration</p><h3>Newtown Plaza Hotel (eagle hall)</h3><p>Leonard Wood Road, Baguio city, Benguet</p>
+        <p style="font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(15px,2.6svh,21px)">Formal reception, dinner, and social program will follow immediately after the ceremony.</p>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;gap:1.2svh">
+        <p class="kick">Important Reminder</p>
+        <p style="font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(15px,2.6svh,21px)">
+		Please present your boarding clearance (RSVP confirmation) at the reception entrance.
+		</p>
+		
+		<p class="kick">Parking</p>
+		<p style="font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(15px,2.6svh,21px)">
+		If basement parking of eagle hall is full please proceed to the hotel’s main parking area
+		</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Dress Code &amp; Motif" data-bg="TANDING-INGRAM PICTURES/dresscodeBG.webp">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(42px,8.4svh,68px)">Dress Code</h2>
+      <p class="serif-i" style="max-width:30em">We would love to see our family and friends in beautiful colors that complement our special day.</p>
+      <div class="orn" aria-hidden="true"><i></i>✦<i></i></div>
+      <div class="attire"><div><p class="kick">Gentlemen</p><h3>Formal Suit</h3><p>Paired with black slacks.</p></div><i class="vl"></i><div><p class="kick">Ladies</p><h3>Modern Gown</h3><p>Long evening dress is welcome.</p></div></div>
+      <div class="orn" aria-hidden="true"><i></i>✦<i></i></div><p class="kick">Color Palette Motif</p>
+      <div class="sw">
+	  <div><i style="background:var(--client-border)"></i><span>DUSTY BLUE</span></div>
+	  <div><i style="background:var(--client-button)"></i><span>TERRACOTTA</span></div>
+	  <div><i style="background:#decdc2"></i><span>PALE DUST</span></div>
+	  <div><i style="background:var(--client-text)"></i><span>OCEAN NAVY</span></div>
+	  <div><i style="background:#f3d8a3"></i><span>SOFT IVORY</span></div>
+	  </div>
+    </div>
+  </article>
+
+  <article class="pg" data-title="The Entourage" data-bg="TANDING-INGRAM PICTURES/parentsBG.webp">
+    <div class="pg-in">
+	<h3 class="script" style="font-size:clamp(38px,7svh,58px)">With their Parents</h3>
+      <div class="ent">
+        <div><h4>Parents of the Groom</h4><p>MR. PBGEN ELISEO TALATA TANDING (RET)</p><p>MRS. BRENDA VELASCO TANDING</p></div>
+        <div><h4>Parents of the Bride</h4><p>MR. MARK INGRAM</p><p>MRS. JUDITH FLORES INGRAM</p></div>
+        <!--div><h4>Groom’s Grandparents</h4><p>MR. MARGARITO LOPEZ &amp; MRS. PAULA LOPEZ</p><p>MR. ROSARIO MERCEDEZ &amp; MRS. MARISOL MERCEDEZ</p></div>
+        <div><h4>Bride’s Grandparents</h4><p>MR. RANDY GOMEZ &amp; MRS. LYCKA GOMEZ</p><p>MR. GABRIEL GERONIMO &amp; MRS. SARAH GERONIMO</p></div-->
+      </div>
+    </div>
+  </article>
+  
+  
+  <article class="pg" data-title="Sponsors" data-bg="TANDING-INGRAM PICTURES/principalBG.webp">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7svh,58px)">With Our Gratitude</h2>
+      <div class="ent">
+        <h4 class="span2" style="text-align:center">Principal Sponsors</h4>
+        <p>HON. MODESTO BAHUL </p><p>ATTY. JOSEPHINE BAHUL</p>
+		<p>HON. RAMIL RIVERA </p><p>MRS. ANNA TABLIZO RIVERA</p>
+		<p>PLTGEN. RHODERICK ARMAMENTO (RET) </p><p>MRS. OFELIA ARMAMENTO</p>
+		<p>PBGEN GLENN DUMLAO (RET)</p><p></p>
+		<p>PBGEN JULIUS LAGAWID (RET) </p><p>MRS. MARITES LAGIWID</p>
+		<p>PBGEN LYNDON MENCIO (RET) </p><p>MRS. MARIA CHRISTINA PAOLA CARINO</p>
+		<p>PCOL FLORANTE CAMUYOT (RET) </p><p>MRS. LESLIE CAMUYOT</p>
+		<p>PCOL LAMBERT SUERTE </p><p>PCOL ALEXIE DESAMITO</p>
+		<p>PLTCOL EISBON LLAMASARES </p><p>MRS. MARY CZARINE LLAMASARES</p>
+		<p>MR. PRADEEP LALWANI </p><p>MRS. ROWENA LALWANI</p>
+		<p>MR. MELVIN CALDE </p><p>MRS. MERCY DE GUZMAN</p>
+		<p>ARCH. DOMINIC PERALTA </p><p>MRS. AILEEN TACATA</p>
+		<p>ENGR. ERICK PAUL GALAPON </p><p>MRS. ALLILY GALAPON</p>
+		<p>ATTY. WELDY MANLONG</p><p></p>
+		<p>MR. AGUSTO BACOLING</p><p></p>
+		<p>MR. WAYNE LIKIGAN </p><p>HON. CHARMAINE LIKIGAN</p>
+		<p>BGEN ALARIC DELOS SANTOS </p><p>MRS. MARIA LOURDES DELOS SANTOS</p>
+		<p>MR. MARIO TEJORO </p><p>MRS. JENNIFER BAUTISTA</p>
+		<p>ENGR. GILBERT MANGLIWAN </p><p>MRS. JOCELYN MANGLIWAN</p>
+		<p>MR. JOSE PACULAN </p><p>MRS. JOSEPHINE FLORES</p>
+		<p>MR. ROMEO TAUNQUIN </p><p>MRS. ROSEMARY TAUNQUIN</p>
+		<p>MR. BRIAN GONZALES </p><p>DR. DANNAH ROSE GONZALES</p>
+		<p>MR. JOSEPH FLORES </p><p>MRS. MARIA RITA FLORES</p>
+		<p>MR. LLOYD LUDFORD </p><p>MRS. GIRLIE LUDFORD</p>
+		<p>MR. DAVID ASHMAN </p><p>MRS. MARILYN ASHMAN</p>
+		<p>MR. MARK JEWEL </p><p>MRS. GLORIA JEWEL</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Bridal Party" data-bg="TANDING-INGRAM PICTURES/entourageBG.webp">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7svh,58px)">Secondary Sponsors</h2>
+      <div class="ent">
+        <div><h4>Best Man</h4><p>DUSTIN ERIC CALDE</p></div><div><h4>Maid of Honor</h4><p>AIRA CACAY</p></div>
+        
+		<div class="span2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+		<div>
+		<h4>Candle</h4>
+		<p>MR. EMMANUEL GO</p>
+		<p>& MRS.  VALERIE GO</p>
+		</div>
+		
+		<div>
+		<h4>Veil</h4>
+		<p>MR. BISMARCK TANDING</p>
+		<p>& MRS. KACY TANDING</p>
+		</div>
+		
+		<div>
+		<h4>Cord</h4>
+		<p>MR. CARL JOVEN INGRAM</p>
+		<p>& MRS. HAZEL MAE INGRAM</p>
+		</div>
+		</div>
+
+		<div>
+		<h4>Groomsmen</h4>
+		<p>ARCHIMEDES GO</p>
+		<p>ANTONIO JIMENEZ</p>
+		<p>DIODY LUMANDAZ</p>
+		<p>DENNIS DAGANOSA</p>
+		<p>JEROME CABANLIT</p>
+		<p>CHRISTIAN DEL-ONG</p>
+		</div>
+		
+        <div>
+		<h4>Bridesmaids</h4>
+		<p>KATHLEEN JOY TANDING</p>
+		<p>SAMANTHA GRACE TANDING</p>
+		<p>MELBOURNE TANDING</p>
+		<p>JULIANNE ALEXANDRA LUMCANG</p>
+		<p>JEISHA FLORES</p>
+		<p>NARIKO LIANNAH GONZALES</p>
+		<p>RHIANNON LUDFORD</p>
+		</div>
+		
+        <div class="span2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+		<div><h4>Bible Bearer</h4><p>KAYDEN DROZDIZOL</p></div>
+		<div><h4>Ring Bearer</h4><p>LIAM ELIO KIEFER LUMCANG</p></div>
+		<div><h4>Coin Bearer</h4><p>MARCK AUGIL TANDING</p></div>
+		</div>
+        <div class="span2">
+		<div>
+		<h4>Flower Girls</h4>
+		<p>ZOEY RAELIE AUNARIO</p>
+		<p>JOHANNE MAYCE F. SACULSAN</p>
+		<p>MATHILDA REI EMMANUELLE GO</p>
+		</div>
+		</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Gift Registry" data-bg="TANDING-INGRAM PICTURES/monetaryBG.webp">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(36px,6.8svh,56px)">Monetary Gift Note</h2>
+      <p class="kick">With Warm Heart &amp; Deep Gratitude</p>
+      <div class="card" style="font-size:clamp(12px,2svh,16px)">
+	  <p style="font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(15px,2.5svh,20px);line-height:1.5">
+	  Your presence is the greatest gift of all. as we begin our new life together in the united kingdom, monetary gifts, should you wish to give, would be sincerely appreciated.
+	  </p>
+	  </div>
+      <!--p class="kick">Digital Gift QR Code</p>
+      <div class="qr"></div-->
+	  <!--div class="ent"><div><h4>GCash / Maya</h4><p>09XX-XXX-XXXX</p></div><div><h4>Account Name</h4><p>RICHARD A. LOPEZ</p></div></div-->
+    </div>
+  </article>
+
+  <article class="pg" data-title="RSVP" data-bg="TANDING-INGRAM PICTURES/rsvpBG.webp">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7.4svh,60px)">RSVP</h2>
+      <p class="kick">Boarding Clearance · Official RSVP</p>
+      <p class="kick">kindly respond on or before December 15, 2026</p>
+      <form class="card frm" onsubmit="submitRSVP(event)">
+        <label>Full Name *<input type="text" data-field="name" autocomplete="name" required maxlength="120" placeholder="Enter your full name"></label>
+        <label>Contact Number *<input type="tel" data-field="phone" autocomplete="tel" required maxlength="30" placeholder="09XXXXXXXXX"></label>
+        <label>Email Address *<input type="email" data-field="email" autocomplete="email" required maxlength="160" placeholder="you@email.com"></label>
+        <label class="opt"><input type="radio" data-field="attending" value="Yes, I'll be there" required> Yes, I'll be there</label>
+        <label class="opt"><input type="radio" data-field="attending" value="Sorry, I can't attend"> Sorry, I can't attend</label>
+        <label>No. of Guests *<input type="number" data-field="guests" min="1" max="3" step="1" value="1" required></label>
+        <label>Message for the Couple (optional)<textarea data-field="message" maxlength="500" placeholder="Leave a little note for Jeff &amp; Kayleigh…"></textarea></label>
+        <p id="rsvpFeedback" style="display:none"></p>
+        <button type="submit"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i><span>SEND MY RSVP</span></button>
+      </form>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Gratitude &amp; Gallery" >
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7svh,58px)">With All Our Love</h2>
+      <p class="serif-i" style="max-width:32em">As we step into this sacred covenant of marriage, having your presence, love, and prayers is the greatest treasure. Thank you for walking alongside us as we begin our forever.</p>
+      <p class="script" style="font-size:clamp(28px,5svh,40px);color:var(--client-surface)">— Jeff &amp; Kayleigh Nicole —</p>
+      <div class="gal" id="gal">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/1.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/2.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/3.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/principalBG.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/savethedayBG.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/4.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/5.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/6.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/7.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/8.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/9.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/10.webp">
+        <img loading="lazy" src="TANDING-INGRAM PICTURES/cover.webp">
+      </div>
+      <p class="kick">Tap a photo to view fullscreen</p>
+    </div>
+  </article>
+
+  <article class="pg" data-title="A Moment to Remember">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7.4svh,60px)">A Moment to Remember</h2>
+      <p class="kick">Prenup / Proposal Video</p>
+      <div class="vid"><iframe title="Prenup and proposal video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <p class="serif-i">A little glimpse into our love story. Our favorite moments, captured forever.</p>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Thank You" data-bg="TANDING-INGRAM PICTURES/savethedayBG.webp">
+    <div class="pg-in">
+      <p class="script" style="font-size:clamp(44px,9svh,72px);color:var(--client-surface)">Save the</p>
+      <h1 style="font:700 clamp(40px,8svh,64px) Cinzel,serif;letter-spacing:.2em;color:var(--on-dark)">DATE</h1>
+      <div class="rule"></div><p class="kick">Tanding – Ingram Nuptials</p><h2 class="kick">1.6.27</h2>
+      <h2 class="script" style="font-size:clamp(34px,6.6svh,54px)">Jeff &amp; Kayleigh Nicole</h2>
+    </div>
+  </article>
+</main>
+
+<script>
+/* =====================================================
+   INTERACTIONS ONLY — page navigation, gallery and sizing.
+   Edit wedding wording, names, photos and page details in HTML above.
+===================================================== */
+(function () {
+  const pages = Array.from(document.querySelectorAll('#invitation-pages .pg'));
+  if (!pages.length) return;
+
+  // Reads the image path written in each page's data-bg attribute.
+  // Example: data-bg="images/01-invitation.jpg"
+  function setPageBackground(page) {
+    if (!page || !page.dataset.bg) return;
+    page.style.setProperty('--bg', `url("${page.dataset.bg}")`);
+  }
+
+  // Photo lightbox
+  const gallery = document.getElementById('gal');
+  const lightbox = document.createElement('div');
+  lightbox.className = 'lbx';
+  lightbox.innerHTML = '<button class="lbx-close" style="top:16px;right:16px" id="lx" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><button class="lbx-prev" style="left:10px" id="lp" type="button" aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><img alt="Wedding photo"><button class="lbx-next" style="right:10px" id="ln" type="button" aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
+  document.body.appendChild(lightbox);
+  const photos = gallery ? Array.from(gallery.querySelectorAll('img')) : [];
+  let photoIndex = 0;
+  const lightboxImage = lightbox.querySelector('img');
+
+  function showPhoto(index) {
+    if (!photos.length) return;
+    photoIndex = (index + photos.length) % photos.length;
+    lightboxImage.src = photos[photoIndex].src;
+    lightboxImage.alt = photos[photoIndex].alt;
+    lightbox.classList.add('open');
+  }
+
+  if (gallery) gallery.addEventListener('click', event => {
+    const image = event.target.closest('img');
+    if (image) showPhoto(photos.indexOf(image));
+  });
+  lightbox.querySelector('#lx').onclick = () => lightbox.classList.remove('open');
+  lightbox.querySelector('#lp').onclick = () => showPhoto(photoIndex - 1);
+  lightbox.querySelector('#ln').onclick = () => showPhoto(photoIndex + 1);
+
+  // Page navigation
+  const nav = document.createElement('nav');
+  nav.className = 'nav3';
+  nav.setAttribute('aria-label', 'Invitation navigation');
+  nav.innerHTML = '<button id="pv" type="button" aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button class="mus" type="button" aria-label="Toggle music" onclick="togglePlayMusic()"><i id="player-play-icon" class="fa-solid fa-play" aria-hidden="true"></i></button><div class="lb"><span id="pn"></span><br><span id="pc"></span></div><button id="nx" type="button" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
+  document.body.appendChild(nav);
+
+  const progress = document.createElement('div');
+  progress.className = 'prog3';
+  progress.innerHTML = '<span></span>';
+  document.body.appendChild(progress);
+
+  let currentPage = 0;
+  function fitPage() {
+    const page = pages[currentPage];
+    if (!page) return;
+    const content = page.querySelector('.pg-in');
+    content.style.transform = 'none';
+    // RSVP remains at natural size so fields stay comfortable to tap and type in.
+    if (page.dataset.title === 'RSVP') {
+      content.style.transform = 'none';
+      return;
+    }
+    const height = page.clientHeight - parseFloat(getComputedStyle(page).paddingTop) - parseFloat(getComputedStyle(page).paddingBottom);
+    const width = page.clientWidth - 32;
+    const scale = Math.min(1, height / content.offsetHeight, width / content.offsetWidth);
+    content.style.transform = scale < 1 ? `scale(${scale})` : 'none';
+  }
+
+  function showPage(index) {
+    currentPage = Math.max(0, Math.min(pages.length - 1, index));
+    pages.forEach((page, i) => page.classList.toggle('on', i === currentPage));
+    setPageBackground(pages[currentPage]);
+    setPageBackground(pages[currentPage + 1]);
+    nav.querySelector('#pn').textContent = pages[currentPage].dataset.title;
+    nav.querySelector('#pc').textContent = `${currentPage + 1} / ${pages.length}`;
+    nav.querySelector('#pv').disabled = currentPage === 0;
+    nav.querySelector('#nx').disabled = currentPage === pages.length - 1;
+    progress.firstChild.style.width = `${(currentPage + 1) / pages.length * 100}%`;
+    requestAnimationFrame(fitPage);
+  }
+
+  nav.querySelector('#pv').onclick = () => showPage(currentPage - 1);
+  nav.querySelector('#nx').onclick = () => showPage(currentPage + 1);
+  document.addEventListener('keydown', event => {
+    const typing = event.target.closest('input,textarea,select');
+    if (!typing && event.key === 'ArrowRight') showPage(currentPage + 1);
+    if (!typing && event.key === 'ArrowLeft') showPage(currentPage - 1);
+    if (event.key === 'Escape') lightbox.classList.remove('open');
+  });
+
+  let touchStartX = null;
+  document.addEventListener('touchstart', event => {
+    touchStartX = event.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchend', event => {
+    if (touchStartX === null || lightbox.classList.contains('open')) return;
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(distance) > 60 && !event.target.closest('iframe,input,textarea,select,button,label,form')) {
+      showPage(currentPage + (distance < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    fitPage();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      pages.forEach(page => delete page.dataset.backgroundSize);
+      setPageBackground(pages[currentPage]);
+      setPageBackground(pages[currentPage + 1]);
+    }, 250);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPage);
+
+  showPage(0);
+  })();
+</script>
+
+<script>
+/* ENVELOPE BACKGROUND — palitan ang filename kung gusto mong ibang picture. */
+(function(){
+  const o=document.getElementById('envelope-overlay');
+  if(!o)return;
+  o.style.setProperty('--bg', 'url("TANDING-INGRAM PICTURES/cover.webp")');
+})();
+</script>
+<script id="premium-3d-js">
+/* Premium 3D: pointer parallax + hover/touch tilt. Resets to flat (sharp text) when idle. */
+(function(){
+  const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf=0,px=.5,py=.22;
+  const paint=()=>{raf=0;root.style.setProperty('--mx',(px-.5).toFixed(3));root.style.setProperty('--my',(py-.5).toFixed(3));root.style.setProperty('--lx',(px*100).toFixed(1)+'%');root.style.setProperty('--ly',(py*100).toFixed(1)+'%')};
+  addEventListener('pointermove',e=>{px=e.clientX/innerWidth;py=e.clientY/innerHeight;if(!raf)raf=requestAnimationFrame(paint)},{passive:true});
+  if(reduce)return;
+  const ov=document.getElementById('envelope-overlay'),st=document.getElementById('envelope-stage');
+  if(ov&&st){
+    ov.addEventListener('pointermove',e=>{
+      if(st.classList.contains('is-opening')){st.style.rotate='';return}
+      const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5,m=Math.hypot(x,y);
+      if(m>.01)st.style.rotate=`${-y} ${x} 0 ${(Math.min(1,m*2)*11).toFixed(2)}deg`;
+    },{passive:true});
+    ov.addEventListener('pointerleave',()=>{st.style.rotate=''});
+  }
+  const SEL='.cd>div,.vid,.gal img,.sw i';let cur=null;
+  const clear=el=>{if(el){el.style.transform='';el.classList.remove('tilting')}};
+  document.addEventListener('pointermove',e=>{
+    const el=e.target.closest?e.target.closest(SEL):null;
+    if(cur&&cur!==el){clear(cur);cur=null}
+    if(!el)return;cur=el;
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,
+          max=el.matches('.sw i')?14:9;
+    el.style.transform=`perspective(900px) rotateX(${(-y*2*max).toFixed(2)}deg) rotateY(${(x*2*max).toFixed(2)}deg)`;
+    el.style.setProperty('--sx',((x+.5)*100).toFixed(1)+'%');el.style.setProperty('--sy',((y+.5)*100).toFixed(1)+'%');
+    el.classList.add('tilting');
+  },{passive:true});
+  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{clear(cur);cur=null},{passive:true}));
+  root.addEventListener('pointerleave',()=>{clear(cur);cur=null});
+})();
+
+// ================= COPY PROTECTION =================
+    (function () {
+      const isField = (el) => el && el.closest && el.closest('input, textarea, select');
+      const block = (e) => { if (!isField(e.target)) e.preventDefault(); };
+
+      // Block copy, cut, right-click menu, text selection start, and dragging
+      ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach((evt) =>
+        document.addEventListener(evt, block)
+      );
+
+      // Block copy/cut even from form fields' content leaking out via the clipboard
+      document.addEventListener('copy', (e) => {
+        if (e.clipboardData) e.clipboardData.setData('text/plain', '');
+        e.preventDefault();
+      });
+
+      // Block common shortcuts: Ctrl/Cmd + C, X, A, U, S, P and F12 / DevTools combos
+      document.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+        const mod = e.ctrlKey || e.metaKey;
+        const inField = isField(e.target);
+
+        if (mod && ['c', 'x', 'a'].includes(key) && !inField) return e.preventDefault();
+        if (mod && ['u', 's', 'p'].includes(key)) return e.preventDefault();
+        if (e.key === 'F12') return e.preventDefault();
+        if (mod && e.shiftKey && ['i', 'j', 'c'].includes(key)) return e.preventDefault();
+      });
+
+      // Clear any selection that somehow appears outside form fields
+      document.addEventListener('mouseup', () => {
+        const active = document.activeElement;
+        if (!isField(active)) {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount) sel.removeAllRanges();
+        }
+      });
+    })();
+	
+	
+	// 2026 — Taon (Year)
+  // 11 — Buwan (Month), pero 0-based sa JavaScript (0 = January, 1 = February, ..., 11 = December). Kaya 11 ay December.
+  // 1 — Araw ng buwan (Day): ika-1.
+  // 23 — Oras sa 24-hour format (Hours): 23 ay 11:00 PM (0 = 12:00 AM midnight, 12 = 12:00 PM noon).
+  // 59 — Minuto (Minutes): 59.
+  var targetDate_exp = new Date(2027, 2, 7, 23, 59);
+  var currentDate_exp = new Date();
+
+  if (currentDate_exp.getTime() >= targetDate_exp.getTime()) {
+    document.body.innerHTML = '<div class="expired-box">' +
+                            '<h1>This page is no longer available.</h1>' +
+                            '<p>Please contact Tagle&amp;Co to extend.</p>' +
+                          '</div>';
+  }
+
+</script>
+</body>
+</html>
