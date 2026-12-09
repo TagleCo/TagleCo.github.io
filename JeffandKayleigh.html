@@ -82,6 +82,7 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 .expired-box{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:20px;text-align:center;color:var(--client-background)}
 #toast{background:var(--client-text);color:var(--client-background);font-size:13px;box-shadow:0 20px 40px -10px var(--shade-strong)}
 #toast i{color:var(--client-surface)}
+.longtext{letter-spacing: -0.3px}
 
 /* =============================================================
    3. ENVELOPE INTRO
@@ -99,6 +100,18 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 #envelope-overlay .text-center{display:flex;flex-direction:column;align-items:center;gap:1.1svh;margin-bottom:.8svh}
 #envelope-overlay .text-center>*{margin:0!important;padding:0!important}
 #envelope-overlay p.font-cinzel{font:600 clamp(10px,1.6svh,12px)/1.8 Montserrat,sans-serif!important;letter-spacing:.34em!important;color:var(--client-surface)}
+#envelope-overlay .text-center>p.font-cinzel:first-child{
+  width:100%;
+  max-width:calc(100vw - 64px);
+  margin-inline:auto!important;
+  padding-inline:12px!important;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+  line-height:1.7!important;
+  letter-spacing:clamp(.12em,.8vw,.34em)!important;
+}
 #envelope-hint{font:italic 500 clamp(15px,2.3svh,19px)/1.4 "Cormorant Garamond",serif!important;letter-spacing:.05em!important;text-transform:none!important;color:var(--on-dark)!important;animation:breathe 2.4s ease-in-out infinite}
 #envelope-overlay>p.font-garamond{font:italic 500 clamp(14px,2.1svh,17px) "Cormorant Garamond",serif!important;color:var(--on-dark-soft)}
 .env-names{display:flex;justify-content:center;align-items:baseline;gap:.14em;width:100%;margin:0;white-space:nowrap;font:400 clamp(22px,8vw,70px)/1.05 "Pinyon Script",cursive;color:var(--on-dark);text-shadow:0 2px 6px var(--shade-strong)}
@@ -386,7 +399,7 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
     <!-- ENVELOPE OVERLAY -->
     <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 transition-opacity duration-1000">
         <div class="text-center mb-2 space-y-1">
-            <p class="font-cinzel text-xs tracking-[0.3em] uppercase">Invites you to join them in the celebration of their marriage</p>
+            <p class="font-cinzel text-xs tracking-[0.3em] uppercase">Invites you to join us in the celebration of our marriage</p>
             <div class="env-rule" aria-hidden="true"><i></i>✦<i></i></div>
             <h2 class="env-names">Jeff <span>&amp;</span> Kayleigh Nicole</h2>
             <p class="font-cinzel text-xs tracking-[0.3em] uppercase">Tanding – Ingram Nuptials</p>
@@ -705,13 +718,13 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
         <h4 class="span2" style="text-align:center">Principal Sponsors</h4>
         <p>HON. MODESTO BAHUL </p><p>ATTY. JOSEPHINE BAHUL</p>
 		<p>HON. RAMIL RIVERA </p><p>MRS. ANNA TABLIZO RIVERA</p>
-		<p>PLTGEN. RHODERICK ARMAMENTO (RET) </p><p>MRS. OFELIA ARMAMENTO</p>
+		<p class="longtext">PLTGEN. RHODERICK ARMAMENTO (RET) </p><p>MRS. OFELIA ARMAMENTO</p>
 		<p>PBGEN GLENN DUMLAO (RET)</p><p></p>
 		<p>PBGEN JULIUS LAGAWID (RET) </p><p>MRS. MARITES LAGIWID</p>
-		<p>PBGEN LYNDON MENCIO (RET) </p><p>MRS. MARIA CHRISTINA PAOLA CARINO</p>
+		<p>PBGEN LYNDON MENCIO (RET) </p><p class="longtext">MRS. MARIA CHRISTINA PAOLA CARINO</p>
 		<p>PCOL FLORANTE CAMUYOT (RET) </p><p>MRS. LESLIE CAMUYOT</p>
 		<p>PCOL LAMBERT SUERTE </p><p>PLTCOL ALEXIE DESAMITO</p>
-		<p>PLTCOL EISBON LLAMASARES </p><p>MRS. MARY CZARINE LLAMASARES</p>
+		<p>PLTCOL EISBON LLAMASARES </p><p class="longtext">MRS. MARY CZARINE LLAMASARES</p>
 		<p>MR. PRADEEP LALWANI </p><p>MRS. ROWENA LALWANI</p>
 		<p>MR. MELVIN CALDE </p><p>MRS. MERCY DE GUZMAN</p>
 		<p>ARCH. DOMINIC PERALTA </p><p>MRS. AILEEN TACATA</p>
@@ -719,7 +732,7 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 		<p>ATTY. WELDY MANLONG</p><p></p>
 		<p>MR. AGUSTO BACOLING</p><p></p>
 		<p>MR. WAYNE LIKIGAN </p><p>HON. CHARMAINE LIKIGAN</p>
-		<p>BGEN ALARIC DELOS SANTOS </p><p>MRS. MARIA LOURDES DELOS SANTOS</p>
+		<p>BGEN ALARIC DELOS SANTOS </p><p class="longtext">MRS. MARIA LOURDES DELOS SANTOS</p>
 		<p>MR. MARIO TEJORO </p><p>MRS. JENNIFER BAUTISTA</p>
 		<p>ENGR. GILBERT MANGLIWAN </p><p>MRS. JOCELYN MANGLIWAN</p>
 		<p>MR. JOSE PACULAN </p><p>MRS. JOSEPHINE FLORES</p>
@@ -835,7 +848,7 @@ greatly appreciated.
     <div class="pg-in">
       <h2 class="script" style="font-size:clamp(38px,7.4svh,60px)">RSVP</h2>
       <p class="kick">Boarding Clearance · Official RSVP</p>
-      <p class="kick">kindly respond on or before December 26, 2026</p>
+      <p class="kick">kindly respond on or before <br>December 26, 2026</p>
       <form class="card frm" onsubmit="submitRSVP(event)">
         <label>Full Name *<input type="text" data-field="name" autocomplete="name" required maxlength="120" placeholder="Enter your full name"></label>
         <label>Contact Number *<input type="tel" data-field="phone" autocomplete="tel" required maxlength="30" placeholder="09XXXXXXXXX"></label>
