@@ -39,19 +39,18 @@
             }
         }
     </script>
-    <style>
+
+<style>
 /* =============================================================
    1. THEME — the ONLY place colors are defined.
-   Edit these 5 values to retheme the whole invitation.
    ============================================================= */
 :root{
-  --client-background:#F4EBDD; /* paper, and light text on dark areas */
-  --client-surface:#E3DBD5;    /* headings and small labels on dark areas */
-  --client-button:#A36243;     /* buttons and highlights */
-  --client-border:#89A2B0;     /* lines, frames, ornaments */
-  --client-text:#2B5368;       /* dark base: page tint, text on paper */
+  --client-background:#F4EBDD;
+  --client-surface:#E3DBD5;
+  --client-button:#A36243;
+  --client-border:#89A2B0;
+  --client-text:#2B5368;
 
-  /* Derived from the 5 colors above. Do not edit. */
   --on-dark:var(--client-background);
   --on-dark-soft:color-mix(in srgb,var(--client-background) 88%,transparent);
   --btn-fill:linear-gradient(180deg,var(--client-text),color-mix(in srgb,var(--client-button) 80%,var(--client-text)));
@@ -102,23 +101,8 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 #envelope-overlay p.font-cinzel{font:600 clamp(10px,1.6svh,12px)/1.8 Montserrat,sans-serif!important;letter-spacing:.34em!important;color:var(--client-surface)}
 #envelope-hint{font:italic 500 clamp(15px,2.3svh,19px)/1.4 "Cormorant Garamond",serif!important;letter-spacing:.05em!important;text-transform:none!important;color:var(--on-dark)!important;animation:breathe 2.4s ease-in-out infinite}
 #envelope-overlay>p.font-garamond{font:italic 500 clamp(14px,2.1svh,17px) "Cormorant Garamond",serif!important;color:var(--on-dark-soft)}
-.env-names {
-    display: flex;
-    justify-content: center;
-    align-items: baseline;
-    gap: .14em;
-    width: 100%;
-    margin: 0;
-    white-space: nowrap;
-    font: 400 clamp(22px, 8vw, 70px)/1.05 "Pinyon Script", cursive;
-    color: var(--on-dark);
-    text-shadow: 0 2px 6px var(--shade-strong);
-}
-
-.env-names span {
-    font: italic 500 .74em "Cormorant Garamond", serif;
-    color: var(--client-surface);
-}
+.env-names{display:flex;justify-content:center;align-items:baseline;gap:.14em;width:100%;margin:0;white-space:nowrap;font:400 clamp(22px,8vw,70px)/1.05 "Pinyon Script",cursive;color:var(--on-dark);text-shadow:0 2px 6px var(--shade-strong)}
+.env-names span{font:italic 500 .74em "Cormorant Garamond",serif;color:var(--client-surface)}
 .env-rule{display:flex;align-items:center;gap:12px;color:var(--client-surface);font-size:10px}
 .env-rule i{display:block;width:clamp(36px,10vw,64px);height:1px;background:linear-gradient(90deg,transparent,var(--client-border))}
 .env-rule i:last-child{transform:scaleX(-1)}
@@ -167,8 +151,8 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 .pg::before,.pg::after{content:"";position:absolute;pointer-events:none;transition:translate .3s ease-out}
 .pg::before{inset:14px;border:1px solid var(--line);box-shadow:0 0 0 1px var(--shade);translate:calc(var(--mx)*-7px) calc(var(--my)*-7px)}
 .pg::after{inset:20px;border:1px solid var(--line-soft);translate:calc(var(--mx)*5px) calc(var(--my)*5px)}
-.pg-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.7svh;width:min(100%,540px);transform-origin:center;text-shadow:var(--text-shadow)}
-@media(min-width:900px){.pg-in{width:min(100%,600px)}.pg::before{inset:22px}.pg::after{inset:30px}}
+.pg-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.7svh;width:min(100%,680px);max-width:100%;transform-origin:center;text-shadow:var(--text-shadow)}
+@media(min-width:900px){.pg-in{width:min(100%,760px)}.pg::before{inset:22px}.pg::after{inset:30px}}
 @media(prefers-reduced-motion:no-preference){
   .pg.on .pg-in>*{animation:rise3d .95s cubic-bezier(.2,.75,.25,1) backwards}
   .pg.on .pg-in>*:nth-child(2){animation-delay:.08s}.pg.on .pg-in>*:nth-child(3){animation-delay:.16s}.pg.on .pg-in>*:nth-child(4){animation-delay:.24s}
@@ -177,17 +161,12 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 /* typography */
 .pg h1,.pg h2,.pg h3{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600}
 .pg h2{font-size:clamp(26px,5.2svh,42px);color:var(--client-surface)}
+.pg h2:not(.script){font-size:clamp(14px,4.4vw,32px)}
 .pg h3{font-size:clamp(16px,2.7svh,22px);letter-spacing:.04em;color:var(--on-dark)}
 .pg p{margin:0;line-height:1.55}
+.pg h1,.pg h2,.pg h3,.pg p,.pg span,.pg b{overflow-wrap:normal;word-break:keep-all;hyphens:none}
 .script{font-family:"Pinyon Script",cursive!important;font-weight:400!important;line-height:1.05}
-.names {
-    font-size: clamp(26px, 8vw, 82px);
-    color: var(--on-dark);
-    line-height: 1.1;
-    max-width: 100%;
-    text-align: center;
-    overflow-wrap: break-word;
-}
+.names{font-size:clamp(26px,8vw,82px);color:var(--on-dark);line-height:1.1;max-width:100%;text-align:center;overflow-wrap:break-word}
 .amp{font-size:clamp(24px,4.6svh,38px);margin:-.4svh 0;color:var(--client-surface)}
 .kick{font:600 clamp(10px,1.5svh,12px)/1.8 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--client-surface)}
 .serif-i{font:italic 500 clamp(16px,2.6svh,21px)/1.4 "Cormorant Garamond",serif;color:var(--on-dark-soft)}
@@ -210,70 +189,87 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 .cd span{font:600 clamp(9px,1.35svh,10.5px) Montserrat,sans-serif;letter-spacing:.24em;color:var(--client-surface)}
 .tick{animation:tick .45s ease}
 
-/* text cards: no panel, text sits directly on the photo */
+/* text cards, venue, attire, timeline */
 .card{position:relative;width:100%}
 .pg .card :is(p,span,small,label,.kick,.serif-i,.hint){color:var(--on-dark)}
 .pg .card :is(h1,h2,h3,b){color:var(--client-surface)}
-
-/* venue, attire, entourage, timeline */
 .venue{display:flex;flex-direction:column;align-items:center;gap:1.1svh}
 .venue h3{font-size:clamp(19px,3.5svh,29px);line-height:1.22;letter-spacing:.05em}
 .venue p:not(.kick),.attire p:not(.kick){font-size:clamp(13px,2svh,16px);letter-spacing:.05em;color:var(--on-dark-soft)}
 .attire{display:grid;grid-template-columns:1fr 1px 1fr;gap:16px;width:100%;align-items:start}
 .attire .vl{align-self:stretch;background:linear-gradient(transparent,var(--client-border),transparent)}
 .attire h3{margin:.6svh 0 1svh;font-size:clamp(19px,3.4svh,28px);line-height:1.2}
-.ent{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:1.3svh 14px;
-  width:100%;
-  min-width:0;
-  font:400 clamp(10px,1.65svh,13px)/1.45 Lato,sans-serif;
-  letter-spacing:.08em;
-}
-
-.ent h4{
-  margin:0 0 .4svh;
-  font:600 clamp(9px,1.35svh,11px) Montserrat,sans-serif;
-  letter-spacing:.28em;
-  text-transform:uppercase;
-  color:var(--client-surface);
-}
-
-.ent p{
-  margin:0;
-  color:var(--on-dark);
-  white-space:normal;
-  overflow-wrap:normal;
-  word-break:keep-all;
-  hyphens:none;
-  line-height:1.35;
-  font-size:clamp(11px,3.1vw,13px);
-}
-.ent>div,.ent .span2>div{min-width:0}
-.pg-in{max-width:100%}
-.pg h1,.pg h2,.pg h3,.pg p,.pg span,.pg b{overflow-wrap:normal;word-break:keep-all;hyphens:none}
-.pg h2:not(.script){font-size:clamp(14px,4.4vw,32px)}
-.nav3 .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
-@media(max-width:480px){
-  .ent .span2[style*="grid-template-columns"]{gap:4px!important}
-  .ent .span2[style*="grid-template-columns"] p{font-size:10px}
-  .ent{letter-spacing:.03em}
-  .ent p{font-size:clamp(10px,2.9vw,12px)}
-  .ent h4{letter-spacing:.18em}
-  .kick{letter-spacing:.2em}
-}
-
-/* Long pages: keep the original frame; only the list scrolls inside it */
-.pg.scroll .pg-in{max-height:100%;overflow-y:auto;overflow-x:hidden;justify-content:flex-start;transform:none!important;padding:0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.pg.scroll .pg-in::-webkit-scrollbar{display:none}
-.pg.scroll .ent{align-items:start}
-.span2{grid-column:1/-1}
 .tlx{display:grid;gap:1svh;width:100%}
 .tlx div{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:baseline;text-align:left;padding-bottom:.8svh;border-bottom:1px dotted color-mix(in srgb,var(--client-border) 60%,transparent)}
 .tlx b{grid-row:span 2;font:600 clamp(11px,1.7svh,13px) Montserrat,sans-serif;letter-spacing:.14em;color:var(--client-surface)}
 .tlx span{font:600 clamp(15px,2.3svh,18px) "Cormorant Garamond",serif;color:var(--on-dark)}
 .tlx i{font:italic 500 clamp(12px,1.8svh,14px) "Cormorant Garamond",serif;color:var(--on-dark-soft)}
+
+/* =============================================================
+   4B. ENTOURAGE & SPONSORS (Unified Center-Spine + Mobile No-Wrap)
+   ============================================================= */
+.pg.scroll .pg-in{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;width:100%!important;max-height:100%;
+  overflow-y:auto;overflow-x:hidden;transform:none!important;padding:0 4px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.pg.scroll .pg-in::-webkit-scrollbar{display:none}
+.pg.scroll .pg-in h2.script,
+.pg.scroll .pg-in h3.script{display:block;width:100%;text-align:center}
+
+.ent{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:clamp(10px,2.5vw,26px);
+  row-gap:12px;
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+  align-items:start;
+  font-family:Lato,sans-serif;
+  letter-spacing:clamp(.01em,.15vw,.06em);
+}
+.ent.spons{row-gap:5px}
+.ent>div,.ent .span2>div{min-width:0}
+
+/* Full-width centered blocks */
+.ent .span2{grid-column:1/-1;width:100%;text-align:center}
+
+/* Center spine alignment (Left col -> right-aligned, Right col -> left-aligned) */
+.ent .col-left,
+.ent.ent-grid>div:nth-child(odd):not(.span2),
+.ent.spons p:nth-of-type(odd){text-align:right}
+
+.ent .col-right,
+.ent.ent-grid>div:nth-child(even):not(.span2),
+.ent.spons p:nth-of-type(even){text-align:left}
+
+/* 3-Column sub-grids (Candle/Veil/Cord & Bearers) */
+.ent .grid3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:clamp(4px,1.2vw,16px);
+  text-align:center;
+}
+
+/* Typography: Auto-scales down on mobile so long names NEVER wrap or clip */
+.ent h4{
+  margin:0 0 4px;
+  white-space:nowrap;
+  font:600 clamp(7.5px,2.1vw,12px)/1.3 Montserrat,sans-serif;
+  letter-spacing:clamp(.08em,.2vw,.22em);
+  text-transform:uppercase;
+  color:var(--client-surface);
+}
+.ent p{
+  margin:0 0 2px;
+  white-space:nowrap;
+  font:400 clamp(6px,2.05vw,12.5px)/1.38 Lato,sans-serif;
+  color:var(--on-dark);
+}
+.ent .grid3 h4{font-size:clamp(7px,1.85vw,11.5px)}
+.ent .grid3 p{font-size:clamp(5.5px,1.65vw,11.5px)}
 
 /* swatches */
 .sw{display:flex;gap:12px;justify-content:center;align-items:flex-start;flex-wrap:wrap;width:100%}
@@ -339,7 +335,7 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 .nav3 button:active:not(:disabled){transform:translateY(2px);box-shadow:0 0 0 var(--client-text)}
 .nav3 .mus{background:var(--btn-fill);color:var(--on-dark)}
 .nav3 .mus i{font-size:12px}
-.nav3 .lb{min-width:110px;text-align:center;font:600 10px/1.6 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--client-text)}
+.nav3 .lb{min-width:110px;max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font:600 10px/1.6 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--client-text)}
 @media(max-width:380px){.nav3{gap:7px;padding:6px 8px}.nav3 button{flex-basis:34px;width:34px;height:34px}.nav3 .lb{min-width:84px;font-size:9px}}
 @media(hover:hover){.nav3 button:hover:not(:disabled),.lbx button:hover{transform:translateY(-1px)}}
 .prog3{position:fixed;z-index:44;top:0;left:0;right:0;height:3px;background:color-mix(in srgb,var(--client-surface) 20%,transparent)}
@@ -377,6 +373,8 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
   .petal,.envelope-stage,.wax-click-target::before,.wax-click-target::after{animation:none!important}
 }
 </style>
+
+
 </head>
 <body class="font-sans antialiased envelope-locked">
 
@@ -514,20 +512,20 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
    Ang radio values (Yes / Sorry) sa HTML ay dapat EXACT sa options ng Google Form. */
         const RSVP_CONFIG = {
             formResponseUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc88_zcPd6i-et0e706smUXDOMaqluaL-ZM9mo_QW_auU5fUA/formResponse",
-            maxGuests: 3,
+            /*maxGuests: 3,**/
             fields: {
                 name:      "entry.540396440",
                 phone:     "entry.1208356973",
                 email:     "entry.1197739592",
                 attending: "entry.69724652",
-                guests:    "entry.927716487",
+                /*guests:    "entry.927716487",**/
                 message:   "entry.1896261415"
             }
         };
         document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('[data-field]').forEach(el => { el.name = RSVP_CONFIG.fields[el.dataset.field]; });
-            const g = document.querySelector('[data-field="guests"]');
-            if (g) g.max = RSVP_CONFIG.maxGuests;
+            /*const g = document.querySelector('[data-field="guests"]');
+            if (g) g.max = RSVP_CONFIG.maxGuests;*/
         });
         let rsvpBusy = false;
 
@@ -537,12 +535,12 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
             const form = event.target;
             const btn = form.querySelector('button[type="submit"]');
             const fb = document.getElementById('rsvpFeedback');
-            const guests = Number(form.elements[RSVP_CONFIG.fields.guests].value);
+            /*const guests = Number(form.elements[RSVP_CONFIG.fields.guests].value);
             if (!Number.isInteger(guests) || guests < 1 || guests > RSVP_CONFIG.maxGuests) {
                 fb.textContent = `Please enter a guest count from 1 to ${RSVP_CONFIG.maxGuests}.`;
                 fb.style.display = 'block';
                 return;
-            }
+            }*/
             rsvpBusy = true;
             btn.disabled = true;
             btn.textContent = 'SENDING…';
@@ -612,10 +610,10 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
     <div class="pg-in">
       <div style="display:flex;flex-direction:column;align-items:center;gap:1.4svh;padding:2.6svh 20px">
         <div class="mono"><span class="script">J&amp;K</span></div>
-		<p class="kick">Together with their families</p>
-        <p class="serif-i">request the honor of your presence at the celebration of their holy matrimony</p>
+		<p class="kick">Together with our families</p>
+        
         <h1 class="script names">Jeff</h1><div class="script amp">&amp;</div><h1 class="script names">Kayleigh Nicole</h1>
-        <p class="kick">Mr. Jeff Velasco Tanding &<br> Ms. Kayleigh Nicole Flores Ingram</p>
+        <p class="kick">Invite you to share with us a celebration of love and commitment</p>
         <div class="dateline"><span>Wednesday</span><b>6</b><span>January 2027</span></div>
         <p class="kick">10:00 in the morning</p>
       </div>
@@ -627,7 +625,7 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
   <article class="pg" data-title="Ceremony &amp; Reception" data-bg="TANDING-INGRAM PICTURES/receptionBG.webp">
     <div class="pg-in">
       <h2 class="script" style="font-size:clamp(36px,7svh,58px)">Ceremony &amp; Reception</h2><div class="orn" aria-hidden="true"><i></i>✦<i></i></div>
-      <div class="venue"><p class="kick">The Ceremony · 10:00 AM</p><h3>St. Joseph the Worker Parish Church </h3><p>Pacdal circle, Baguio City, Benguet</p><a class="btn lt" target="_blank" rel="noopener" href="https://maps.app.goo.gl/2JrhVcBKzEQMHQhV9">VIEW ON MAP</a></div>
+      <div class="venue"><p class="kick">The Ceremony · 10:00 AM</p><h3>St. Joseph the Worker Parish Church </h3><p>Pacdal Circle, Baguio City, Benguet</p><a class="btn lt" target="_blank" rel="noopener" href="https://maps.app.goo.gl/2JrhVcBKzEQMHQhV9">VIEW ON MAP</a></div>
       <div class="venue"><p class="kick">The Reception · Banquet Follows</p><h3>Newtown Plaza Hotel (Eagle Hall)</h3><p>Leonard Wood Road, Baguio City, Benguet</p><a class="btn lt" target="_blank" rel="noopener" href="https://maps.app.goo.gl/xv3335bWnEvXXTvaA">VIEW ON MAP</a></div>
  
 	  <!--div class="rule"></div><p class="kick">Wedding Day Timeline</p>
@@ -636,7 +634,7 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 	  
 	  
 	  <div class="rule"></div>
-	  <h2>#JEFFinitelyinLOVEwithKayleigh</h2>
+	  <h2>#JEFFinitelyinLOVEwithKAYLEIGH</h2>
 	  <p>Please include these hashtags in your social media post.</p>
 	   
     </div>
@@ -682,12 +680,19 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
 
   <article class="pg scroll" data-title="The Entourage" data-bg="TANDING-INGRAM PICTURES/parentsBG.webp">
     <div class="pg-in">
-	<h3 class="script" style="font-size:clamp(38px,7svh,58px)">With their Parents</h3>
-      <div class="ent">
-        <div><h4>Parents of the Groom</h4><p>PBGEN ELISEO TALATA TANDING (RET)</p><p>MRS. BRENDA VELASCO TANDING</p></div>
-        <div><h4>Parents of the Bride</h4><p>MR. MARK INGRAM</p><p>MRS. JUDITH FLORES INGRAM</p></div>
-        <!--div><h4>Groom’s Grandparents</h4><p>MR. MARGARITO LOPEZ &amp; MRS. PAULA LOPEZ</p><p>MR. ROSARIO MERCEDEZ &amp; MRS. MARISOL MERCEDEZ</p></div>
-        <div><h4>Bride’s Grandparents</h4><p>MR. RANDY GOMEZ &amp; MRS. LYCKA GOMEZ</p><p>MR. GABRIEL GERONIMO &amp; MRS. SARAH GERONIMO</p></div-->
+      <h3 class="script" style="font-size:clamp(38px,7svh,58px)">With their Parents</h3>
+      <div class="ent ent-grid">
+        <div>
+          <h4>Parents of the Groom</h4>
+          <p>PBGEN ELISEO TALATA TANDING (RET)</p>
+          <p>MRS. BRENDA VELASCO TANDING</p>
+        </div>
+        
+        <div>
+          <h4>Parents of the Bride</h4>
+          <p>MRS. JUDITH FLORES INGRAM</p>
+          <p>MR. MARK INGRAM</p>
+        </div>
       </div>
     </div>
   </article>
@@ -696,7 +701,7 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
   <article class="pg scroll" data-title="Sponsors" data-bg="TANDING-INGRAM PICTURES/principalBG.webp">
     <div class="pg-in">
       <h2 class="script" style="font-size:clamp(38px,7svh,58px)">With Our Gratitude</h2>
-      <div class="ent">
+      <div class="ent spons">
         <h4 class="span2" style="text-align:center">Principal Sponsors</h4>
         <p>HON. MODESTO BAHUL </p><p>ATTY. JOSEPHINE BAHUL</p>
 		<p>HON. RAMIL RIVERA </p><p>MRS. ANNA TABLIZO RIVERA</p>
@@ -728,78 +733,96 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
     </div>
   </article>
 
-  <article class="pg scroll" data-title="Bridal Party" data-bg="TANDING-INGRAM PICTURES/entourageBG.webp">
-    <div class="pg-in">
-      <h2 class="script" style="font-size:clamp(38px,7svh,58px)">Secondary Sponsors</h2>
-      <div class="ent">
-        <div><h4>Best Man</h4><p>DUSTIN ERIC CALDE</p></div><div><h4>Maid of Honor</h4><p>AIRA CACAY</p></div>
-        
-		<div class="span2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-		<div>
-		<h4>Candle</h4>
-		<p>MR. EMMANUEL GO</p>
-		<p>& MRS.  VALERIE GO</p>
-		</div>
-		
-		<div>
-		<h4>Veil</h4>
-		<p>MR. BISMARCK TANDING</p>
-		<p>& MRS. KACY TANDING</p>
-		</div>
-		
-		<div>
-		<h4>Cord</h4>
-		<p>MR. CARL JOVEN INGRAM</p>
-		<p>& MRS. HAZEL MAE INGRAM</p>
-		</div>
-		</div>
-
-		<div>
-		<h4>Groomsmen</h4>
-		<p>ARCHIMEDES GO</p>
-		<p>ANTONIO JIMENEZ</p>
-		<p>DIODY LUMANDAZ</p>
-		<p>DENNIS DAGANOSA</p>
-		<p>JEROME CABANLIT</p>
-		<p>CHRISTIAN DEL-ONG</p>
-		</div>
-		
-        <div>
-		<h4>Bridesmaids</h4>
-		<p>KATHLEEN JOY TANDING</p>
-		<p>SAMANTHA GRACE TANDING</p>
-		<p>MELBOURNE TANDING</p>
-		<p>JULIANNE ALEXANDRA LUMCANG</p>
-		<p>JEISHA FLORES</p>
-		<p>NARIKO LIANNAH GONZALES</p>
-		<p>RHIANNON LUDFORD</p>
-		</div>
-		
-        <div class="span2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-		<div><h4>Bible Bearer</h4><p>KAYDEN DROZDIZOL</p></div>
-		<div><h4>Ring Bearer</h4><p>LIAM ELIO KIEFER LUMCANG</p></div>
-		<div><h4>Coin Bearer</h4><p>MARCK AUGIL TANDING</p></div>
-		</div>
-        <div class="span2">
-		<div>
-		<h4>Flower Girls</h4>
-		<p>ZOEY RAELIE AUNARIO</p>
-		<p>JOHANNE MAYCE F. SACULSAN</p>
-		<p>MATHILDA REI EMMANUELLE GO</p>
-		</div>
-		</div>
+<article class="pg scroll" data-title="Bridal Party" data-bg="TANDING-INGRAM PICTURES/entourageBG.webp">
+  <div class="pg-in">
+    <h2 class="script" style="font-size:clamp(38px,7svh,58px)">Secondary Sponsors</h2>
+    <div class="ent secnd">
+      
+      <div class="col-left">
+        <h4>Best Man</h4>
+        <p>DUSTIN ERIC CALDE</p>
       </div>
-    </div>
-  </article>
+      <div class="col-right">
+        <h4>Maid of Honor</h4>
+        <p>AIRA CACAY</p>
+      </div>
+      
+      <div class="span2 grid3">
+        <div>
+          <h4>Candle</h4>
+          <p>MR. EMMANUEL GO</p>
+          <p>&amp; MRS. VALERIE GO</p>
+        </div>
+        <div>
+          <h4>Veil</h4>
+          <p>MR. BISMARCK TANDING</p>
+          <p>&amp; MRS. KACY TANDING</p>
+        </div>
+        <div>
+          <h4>Cord</h4>
+          <p>MR. CARL JOVEN INGRAM</p>
+          <p>&amp; MRS. HAZEL MAE INGRAM</p>
+        </div>
+      </div>
 
+      <div class="col-left">
+        <h4>Groomsmen</h4>
+        <p>ARCHIMEDES GO</p>
+        <p>ANTONIO JIMENEZ</p>
+        <p>DIODY LUMANDAZ</p>
+        <p>DENNIS DAGANOS</p>
+        <p>JEROME CABANLIT</p>
+        <p>CHRISTIAN DEL-ONG</p>
+		<p>TRISTAN ROI HERNANDEZ</p>
+      </div>
+      
+      <div class="col-right">
+        <h4>Bridesmaids</h4>
+        <p>KATHLEEN JOY TANDING</p>
+        <p>SAMANTHA GRACE TANDING</p>
+        <p>MELBOURNE TANDING</p>
+        <p>JULIANNE ALEXANDRA LUMCANG</p>
+        <p>JEISHA FLORES</p>
+        <p>NARIKO LIANNAH GONZALES</p>
+        <p>RHIANNON LUDFORD</p>
+      </div>
+      
+      <div class="span2 grid3">
+        <div>
+          <h4>Bible Bearer</h4>
+          <p>KAYDEN DROZDIZOL</p>
+        </div>
+        <div>
+          <h4>Ring Bearer</h4>
+          <p>LIAM ELIO KIEFER LUMCANG</p>
+        </div>
+        <div>
+          <h4>Coin Bearer</h4>
+          <p>MARCK AUGIL TANDING</p>
+        </div>
+      </div>
+
+      <div class="span2">
+        <h4>Flower Girls</h4>
+        <p>ZOEY RAELIE AUNARIO</p>
+        <p>JOHANNE MAYCE F. SACULSAN</p>
+        <p>MATHILDA REI EMMANUELLE GO</p>
+      </div>
+
+    </div>
+  </div>
+</article>
+ 
   <article class="pg" data-title="Gift Registry" data-bg="TANDING-INGRAM PICTURES/monetaryBG.webp">
     <div class="pg-in">
       <h2 class="script" style="font-size:clamp(36px,6.8svh,56px)">Gift Registry</h2>
-      <p class="kick">Your love and support mean the world to us.</p>
+      <!--p class="kick">Your love and support mean the world to us.</p-->
       <div class="card" style="font-size:clamp(12px,2svh,16px)">
-	  <p style="font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(15px,2.5svh,20px);line-height:1.5">
-	  Should you wish to give a gift, a monetary contribution toward our honeymoon and future together would be truly appreciated
-		  <br>Thank you
+	  <p style="font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(20px,2.5svh,20px);line-height:1.5">
+	  With what we have now, we've been truly blessed. Your presence and prayers are all that
+we request. But should you wish to honor us with a present, a monetary gift would be
+greatly appreciated.
+
 	  </p>
 	  </div>
       <!--p class="kick">Digital Gift QR Code</p>
@@ -812,14 +835,14 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
     <div class="pg-in">
       <h2 class="script" style="font-size:clamp(38px,7.4svh,60px)">RSVP</h2>
       <p class="kick">Boarding Clearance · Official RSVP</p>
-      <p class="kick">kindly respond on or before December 15, 2026</p>
+      <p class="kick">kindly respond on or before December 26, 2026</p>
       <form class="card frm" onsubmit="submitRSVP(event)">
         <label>Full Name *<input type="text" data-field="name" autocomplete="name" required maxlength="120" placeholder="Enter your full name"></label>
         <label>Contact Number *<input type="tel" data-field="phone" autocomplete="tel" required maxlength="30" placeholder="09XXXXXXXXX"></label>
         <label>Email Address *<input type="email" data-field="email" autocomplete="email" required maxlength="160" placeholder="you@email.com"></label>
         <label class="opt"><input type="radio" data-field="attending" value="Yes, I'll be there" required> Yes, I'll be there</label>
         <label class="opt"><input type="radio" data-field="attending" value="Sorry, I can't attend"> Sorry, I can't attend</label>
-        <label>No. of Guests *<input type="number" data-field="guests" min="1" max="3" step="1" value="1" required></label>
+        <!--label>No. of Guests *<input type="number" data-field="guests" min="1" max="3" step="1" value="1" required></label-->
         <label>Message for the Couple (optional)<textarea data-field="message" maxlength="500" placeholder="Leave a little note for Jeff &amp; Kayleigh…"></textarea></label>
         <p id="rsvpFeedback" style="display:none"></p>
         <button type="submit"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i><span>SEND MY RSVP</span></button>
@@ -834,18 +857,15 @@ button:focus-visible,.btn:focus-visible,.wax-click-target:focus-visible{outline:
       <p class="script" style="font-size:clamp(28px,5svh,40px);color:var(--client-surface)">— Jeff &amp; Kayleigh Nicole —</p>
       <div class="gal" id="gal">
         <img loading="lazy" src="TANDING-INGRAM PICTURES/1.webp">
-        <img loading="lazy" src="TANDING-INGRAM PICTURES/2.webp">
+		<!----2.webp--4-10-->
         <img loading="lazy" src="TANDING-INGRAM PICTURES/3.webp">
         <img loading="lazy" src="TANDING-INGRAM PICTURES/principalBG.webp">
         <img loading="lazy" src="TANDING-INGRAM PICTURES/savethedayBG.webp">
-        <img loading="lazy" src="TANDING-INGRAM PICTURES/4.webp">
         <img loading="lazy" src="TANDING-INGRAM PICTURES/5.webp">
         <img loading="lazy" src="TANDING-INGRAM PICTURES/6.webp">
         <img loading="lazy" src="TANDING-INGRAM PICTURES/7.webp">
         <img loading="lazy" src="TANDING-INGRAM PICTURES/8.webp">
         <img loading="lazy" src="TANDING-INGRAM PICTURES/9.webp">
-        <img loading="lazy" src="TANDING-INGRAM PICTURES/10.webp">
-        <img loading="lazy" src="TANDING-INGRAM PICTURES/cover.webp">
       </div>
       <p class="kick">Tap a photo to view fullscreen</p>
     </div>
