@@ -56,6 +56,14 @@ var RSVP_FORM = {
   --script:'Great Vibes','Snell Roundhand',cursive;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+*:focus {
+  outline: none;
+}	
 html,body{height:100%;max-width:100%;margin:0;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:#070709;color:var(--ink);font-family:var(--serif)}
 html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 *::-webkit-scrollbar{display:none;width:0;height:0}
