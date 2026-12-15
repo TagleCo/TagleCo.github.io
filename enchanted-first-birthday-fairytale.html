@@ -22,30 +22,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
 body{font-family:"Cormorant Garamond",Georgia,serif;color:var(--deep);background:#6f7d63 var(--bg) center/cover;font-size:clamp(16px,2.3vh,21px)}
-img {
-    -webkit-tap-highlight-color: transparent;
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-    outline: none;
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
 }
-.portrait-trigger {
-    -webkit-tap-highlight-color: transparent;
-    outline: none;
-}
-
-.portrait-trigger:focus,
-.portrait-trigger:active {
-    outline: none;
-    box-shadow: none;
-}
-
-.portrait {
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-    -webkit-user-select: none;
-}
-	
+*:focus {
+  outline: none;
+}	
 #lights{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 main{height:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
 #book{flex:1;min-height:0;width:100%;max-width:960px;position:relative;perspective:2200px;touch-action:none}
@@ -338,6 +322,13 @@ main{width:100%;height:100%;min-height:0}
   html .page .front *{animation:none!important}
   html .page .front h1,html .page .front h2{animation:none!important;background-position:50% 0}
 }
+/* RSVP countdown: compact and placed directly inside the RSVP form */
+.rsvp-countdown{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0 auto 3px;width:100%;}
+.rsvp-countdown .count{gap:clamp(5px,1.5vw,10px);}
+.rsvp-countdown .count div{min-width:clamp(43px,6vw,58px);padding:4px 4px;border-top:1px solid #ead29a;border-bottom:1px solid #ead29a;font-size:.78rem;line-height:1.1;}
+.rsvp-countdown .count b{font-size:clamp(1.1rem,2.6vh,1.45rem);line-height:1.15;}
+.rsvp-countdown .countdown-label{margin:0;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;}
+#rsvp:has(:disabled) button{opacity:.45;cursor:not-allowed;}
 </style>
 </head>
 <body>
@@ -393,7 +384,6 @@ And just like that, one magical year has passed...</p>
 <section class="page page4"><div class="front">
  <h2>The royal garden party</h2>
  <p><b data-k="date"></b><br><span data-k="venue"></span><br><span data-k="time"></span></p>
- <div class="count" id="count" aria-label="Countdown"></div>
  <a class="btn" id="map" target="_blank" rel="noopener">View map</a>
 </div></section>
 
@@ -473,8 +463,13 @@ And just like that, one magical year has passed...</p>
  <h2>Will you join us?</h2>
  <p id="by"></p>
  <form id="rsvp">
+  <div class="rsvp-countdown">
+   <p class="countdown-label">RSVP closes in</p>
+   <div class="count" id="count" aria-label="Countdown"></div>
+  </div>
   <input name="guest" placeholder="Your name" aria-label="Your name" required>
   <select name="ans" aria-label="Attendance"><option value="yes">Yes, we will be there</option><option value="no">Sorry, we can’t make it</option></select>
+  <input name="message" placeholder="Short Message">
   <button>Send RSVP</button>
  </form>
  <p id="status" role="status"></p>
@@ -654,13 +649,26 @@ $$('.copy-gift').forEach(button=>button.addEventListener('click',async()=>{
  setTimeout(()=>button.textContent=original,1600);
 }));
 
-// countdown
-function tick(){let s=Math.max(0,(new Date(CONFIG.target)-Date.now())/1000|0);
- $('#count').innerHTML=[['days',86400],['hours',3600],['mins',60],['secs',1]].map(([l,n])=>{const v=s/n|0;s%=n;return `<div><b>${v}</b>${l}</div>`}).join('')}
+// RSVP countdown: closes the form when the event countdown reaches zero.
+const rsvpForm=$('#rsvp');
+let rsvpClosed=false;
+function closeRSVP(){
+ if(rsvpClosed)return;
+ rsvpClosed=true;
+ rsvpForm.querySelectorAll('input,select,button').forEach(control=>control.disabled=true);
+ $('#status').textContent='RSVP is officially closed.';
+ $('#count').setAttribute('aria-label','RSVP is officially closed');
+}
+function tick(){
+ const remaining=Math.max(0,Math.floor((new Date(CONFIG.target)-Date.now())/1000));
+ let s=remaining;
+ $('#count').innerHTML=[['days',86400],['hours',3600],['mins',60],['secs',1]].map(([l,n])=>{const v=Math.floor(s/n);s%=n;return `<div><b>${String(v).padStart(2,'0')}</b>${l}</div>`}).join('');
+ if(remaining===0)closeRSVP();
+}
 tick();setInterval(tick,1000);
 
 // RSVP: opens SMS if a phone number is set, otherwise copies the reply
-$('#rsvp').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+rsvpForm.onsubmit=async e=>{e.preventDefault();if(rsvpClosed)return;const f=new FormData(e.target);
  const msg=`RSVP for ${CONFIG.name}'s 1st birthday
 Name: ${f.get('guest')}
 `+(f.get('ans')==='yes'?`Attending, ${f.get('n')} guest(s)`:'Not able to attend');
